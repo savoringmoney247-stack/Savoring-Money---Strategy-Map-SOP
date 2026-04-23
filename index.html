@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"/>
+<meta name="theme-color" content="#0a0a0f"/>
+<meta name="description" content="Savoring Money — Kingshuk's Financial Education Ecosystem · Foundation Phase Strategy Map"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Savoring Money"/>
+<meta name="application-name" content="Savoring Money"/>
+<meta name="format-detection" content="telephone=no"/>
+<meta name="msapplication-TileColor" content="#0a0a0f"/>
+<meta name="msapplication-tap-highlight" content="no"/>
+<!-- Open Graph -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Savoring Money — Strategy Map"/>
+<meta property="og:description" content="Kingshuk's Financial Education Ecosystem · Foundation Phase Strategy Map"/>
+<meta property="og:image" content="icon-512.png"/>
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Savoring Money"/>
+<meta name="twitter:description" content="Financial Education Ecosystem Strategy Map"/>
+<!-- Icons -->
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png"/>
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"/>
+<!-- Apple Splash Screens -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translacent"/>
+<title>Savoring Money — Strategy Map</title>
+<!-- Preconnect for fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#12122a;--surface2:#1a1a3a;--fg:#ede8d8;
+  --gold:#c9a227;--gold-light:#e0c45a;--gold-dim:#8a6e1e;
+  --gold-glow:rgba(201,162,39,.12);--gold-glow-strong:rgba(201,162,39,.25);
+  --mid:#a09880;--green:#4ade80;--blue:#60a5fa;--muted:#2a2a3a;--muted-fg:#6b6358;
+  --red:#f87171;--radius:16px;--nav-h:60px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+}
+html{scroll-behavior:smooth;height:100%;font-size:16px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(201,162,39,.2);border-radius:99px}
+.font-display{font-family:'Playfair Display',Georgia,serif}
+.font-mono{font-family:'DM Mono',monospace}
+
+/* ── Starfield ── */
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── Floating particles ── */
+.particle{position:fixed;pointer-events:none;z-index:1;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:particleFly linear infinite}
+
+/* ── Header ── */
+header{position:relative;z-index:10;text-align:center;padding:max(calc(var(--safe-top) + 1rem),1.5rem) 1.25rem 1rem;width:100%;max-width:480px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--gold-glow);border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:.3rem .9rem;font-size:.6rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin-bottom:.75rem;animation:fadeUp .8s ease both .1s}
+.coin{display:inline-block;animation:coinFlip 5s ease-in-out infinite}
+h1.hero{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--gold-light);line-height:1;letter-spacing:-.02em;animation:fadeUp .8s ease both .15s}
+h1.hero span{color:var(--fg);font-weight:700;font-style:italic}
+.subtitle{color:var(--muted-fg);font-size:.75rem;margin-top:.5rem;letter-spacing:.05em;animation:fadeUp .8s ease both .2s}
+.dots{display:flex;justify-content:center;gap:.5rem;margin-top:.75rem;animation:fadeUp .8s ease both .25s}
+.dots div{height:3px;border-radius:99px}.dots .d1{width:36px;background:var(--gold)}.dots .d2{width:24px;background:var(--muted)}.dots .d3{width:14px;background:var(--muted)}
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:calc(var(--nav-h) + 16px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(100px);z-index:9999;background:rgba(18,18,42,.97);border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.5rem 1.25rem;font-size:.75rem;color:var(--gold);font-weight:600;transition:transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;backdrop-filter:blur(20px);white-space:nowrap;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── Bottom Nav ── */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.97);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-top:1px solid rgba(201,162,39,.18);padding-bottom:var(--safe-bottom)}
+.nav-scroll{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:0 4px;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:.55rem .5rem .4rem;font-size:.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;border:none;background:none;color:var(--muted-fg);cursor:pointer;transition:color .2s,transform .15s;min-width:52px;flex-shrink:0;border-top:2px solid transparent;-webkit-tap-highlight-color:transparent;position:relative}
+.nav-btn .nav-icon{font-size:1.15rem;line-height:1;transition:transform .2s}
+.nav-btn:active{transform:scale(.9)}
+.nav-btn:active .nav-icon{transform:scale(1.2)}
+.nav-btn.active{color:var(--gold);border-top-color:var(--gold)}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 6px rgba(201,162,39,.5))}
+
+/* ── Main ── */
+main{position:relative;z-index:10;width:100%;max-width:480px;margin:0 auto;padding:1rem .875rem calc(var(--nav-h) + 1.5rem + var(--safe-bottom));flex:1;text-align:center}
+
+/* ── Section header ── */
+.sec-hdr{text-align:center;margin-bottom:1.5rem;animation:fadeUp .5s ease both}
+.sec-tag{font-family:'DM Mono',monospace;font-size:.55rem;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.22em;margin-bottom:.35rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5vw,2rem);font-weight:900;color:var(--gold-light);margin-bottom:.35rem}
+.sec-desc{font-size:.78rem;color:var(--mid);line-height:1.7;max-width:380px;margin:0 auto}
+
+/* ── Card ── */
+.card{position:relative;background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:1rem;margin-bottom:.55rem;overflow:hidden;transition:all .25s;cursor:default;text-align:center;animation:fadeUp .45s ease both}
+.card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold-glow),transparent);opacity:0;transition:opacity .3s}
+.card:hover::before,.card:active::before{opacity:1}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.card:active{transform:scale(.985)}
+.card-top{display:flex;align-items:center;gap:.7rem;position:relative;z-index:1;justify-content:center}
+.card-emoji{font-size:1.3rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(212,175,55,.3))}
+.card-title{font-size:.85rem;font-weight:600;color:var(--fg);line-height:1.35;text-align:center}
+.card-sub{font-size:.7rem;color:var(--muted-fg);margin-top:.15rem;text-align:center}
+.card-body{font-size:.78rem;color:var(--mid);margin-left:0;margin-top:.25rem;position:relative;z-index:1;line-height:1.65;text-align:center}
+.card-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.65rem;margin-left:0;background:var(--gold-glow);color:var(--gold);font-size:.67rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);text-decoration:none;transition:all .2s;position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
+.card-link:hover,.card-link:active{background:var(--gold-glow-strong);transform:translateX(3px)}
+
+/* ── Media grid ── */
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.media-card{position:relative;background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:.9rem;overflow:hidden;transition:all .25s;text-align:center;animation:fadeUp .45s ease both}
+.media-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold-light),var(--gold-dim));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.media-card:hover::after,.media-card:active::after{transform:scaleX(1)}
+.media-card:hover,.media-card:active{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+
+/* ── Accordion ── */
+.acc{background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);margin-bottom:.5rem;overflow:hidden;animation:fadeUp .45s ease both}
+.acc-btn{width:100%;background:none;border:none;color:var(--fg);padding:.85rem 1rem;text-align:center;cursor:pointer;display:flex;justify-content:center;align-items:center;font-size:.82rem;font-weight:600;transition:color .2s;gap:.5rem;-webkit-tap-highlight-color:transparent}
+.acc-btn:hover,.acc-btn:active{color:var(--gold)}
+.acc-arrow{color:var(--gold);font-size:.75rem;transition:transform .3s;flex-shrink:0}
+.acc-arrow.open{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 1rem}
+.acc-body.open{max-height:800px;padding:0 1rem 1rem;text-align:center}
+.acc-link{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem .65rem;background:var(--bg);border:1px solid var(--muted);border-radius:10px;color:var(--mid);font-size:.77rem;font-weight:500;text-decoration:none;transition:all .2s;margin-bottom:.4rem;-webkit-tap-highlight-color:transparent;text-align:center}
+.acc-link:hover,.acc-link:active{background:var(--gold-glow);color:var(--gold);border-color:rgba(201,162,39,.35);transform:translateX(3px)}
+
+/* ── Insight ── */
+.insight{position:relative;background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:1.25rem;margin-bottom:.6rem;overflow:hidden;transition:all .2s;text-align:center;animation:fadeUp .45s ease both}
+.insight:hover,.insight:active{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.insight .glow{position:absolute;right:-1.5rem;top:-1.5rem;width:5rem;height:5rem;background:radial-gradient(circle,var(--gold-glow-strong) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.insight-num{font-family:'DM Mono',monospace;font-size:.55rem;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.18em;margin-bottom:.35rem;text-align:center}
+.insight h3{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;color:var(--fg);margin-bottom:.35rem;line-height:1.4;text-align:center}
+.insight p{font-size:.79rem;color:var(--mid);line-height:1.7;text-align:center}
+
+/* ── Target grid ── */
+.target-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.target-card{position:relative;background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:1rem;overflow:hidden;transition:all .25s;text-align:center;animation:fadeUp .45s ease both;cursor:default}
+.target-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transition:transform .5s;transform-origin:left}
+.target-card:hover::after,.target-card:active::after{transform:scaleX(1)}
+.target-card:hover,.target-card:active{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,.4)}
+.target-card .t-icon{font-size:1.4rem;margin-bottom:.45rem;display:block}
+.target-card .t-timeline{font-family:'DM Mono',monospace;font-size:.53rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.15rem;text-align:center}
+.target-card .t-title{font-size:.75rem;font-weight:600;color:var(--fg);margin-bottom:.15rem;line-height:1.3;text-align:center}
+.target-card .t-value{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:var(--gold-light);margin-bottom:.3rem}
+.target-card .t-desc{font-size:.68rem;color:var(--mid);line-height:1.5;text-align:center}
+
+/* ── Roadmap ── */
+.roadmap-timeline{position:relative;display:flex;flex-direction:column;text-align:center}
+.roadmap-line{position:absolute;left:18px;top:14px;bottom:14px;width:2px;background:linear-gradient(to bottom,var(--gold),var(--gold-dim),var(--muted))}
+.roadmap-item{display:grid;grid-template-columns:38px 1fr;gap:.8rem;align-items:start;margin-bottom:1rem;animation:fadeUp .45s ease both;text-align:center}
+.roadmap-dot{display:flex;justify-content:center;padding-top:.85rem;align-items:flex-start}
+.roadmap-dot div{width:12px;height:12px;background:var(--gold);border-radius:50%;animation:pulseDot 3s ease-in-out infinite}
+.roadmap-card{background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:.85rem 1rem;transition:border-color .2s;text-align:center}
+.roadmap-card:hover{border-color:rgba(201,162,39,.35)}
+.roadmap-phase{font-family:'DM Mono',monospace;font-size:.55rem;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.2rem;text-align:center}
+.roadmap-card h3{font-size:.84rem;font-weight:600;color:var(--fg);margin-bottom:.2rem;line-height:1.35;text-align:center}
+.roadmap-card p{font-size:.76rem;color:var(--muted-fg);line-height:1.6;text-align:center}
+.roadmap-signal{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;margin-top:.5rem;font-size:.67rem;color:var(--green);font-weight:600;font-family:'DM Mono',monospace;width:100%}
+
+/* ── Quote block ── */
+.quote-block{position:relative;background:linear-gradient(135deg,var(--gold-glow),rgba(201,162,39,.04));border:1px solid rgba(201,162,39,.35);border-radius:var(--radius);padding:1.75rem 1.25rem;text-align:center;margin-top:1.5rem;overflow:hidden;animation:fadeUp .45s ease both}
+.quote-block .big-q{position:absolute;top:-18px;left:12px;font-family:'Playfair Display',serif;font-size:8rem;color:rgba(201,162,39,.06);line-height:1;pointer-events:none}
+.quote-block blockquote{font-family:'Playfair Display',serif;font-size:clamp(.88rem,3vw,1.1rem);font-style:italic;color:var(--gold-light);line-height:1.65;margin-bottom:.55rem;position:relative}
+.quote-block cite{font-size:.74rem;color:var(--muted-fg)}
+.quote-block .footer{font-size:.78rem;color:var(--fg);font-weight:500;margin-top:.75rem;letter-spacing:.03em}
+
+/* ── Tracker ── */
+.progress-bar-bg{height:6px;background:var(--muted);border-radius:99px;overflow:hidden;margin-bottom:1.1rem}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:99px;transition:width .7s cubic-bezier(.34,1.56,.64,1)}
+.tracker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-bottom:1.5rem}
+.tracker-btn{background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:.8rem;text-align:center;cursor:pointer;transition:all .25s;user-select:none;animation:fadeUp .45s ease both;-webkit-tap-highlight-color:transparent}
+.tracker-btn:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.35)}
+.tracker-btn:active{transform:scale(.93)}
+.tracker-btn.done{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.05)}
+.tracker-btn .t-emoji{font-size:1.5rem;display:block;margin-bottom:.35rem}
+.tracker-btn.done .t-emoji{animation:float 3s ease-in-out infinite}
+.tracker-btn .t-label{font-size:.67rem;color:var(--mid);font-weight:500;line-height:1.4}
+.tracker-btn .t-status{font-size:.58rem;font-family:'DM Mono',monospace;margin-top:.25rem}
+.tracker-btn .t-status.pending{color:var(--muted-fg)}
+.tracker-btn .t-status.complete{color:var(--green)}
+
+/* ── Dashboard ── */
+.dash-clock{background:var(--surface);border:1px solid rgba(201,162,39,.2);border-radius:var(--radius);padding:1.1rem;animation:fadeUp .45s ease both;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.dash-clock::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,162,39,.05),transparent);pointer-events:none}
+.dash-clock:hover{border-color:rgba(201,162,39,.35);transform:translateY(-1px)}
+.dash-clock:active{transform:scale(.985)}
+.clock-main{position:relative;z-index:1}
+.time{font-family:'DM Mono',monospace;font-size:clamp(2rem,7vw,2.8rem);color:var(--gold-light);letter-spacing:.08em;text-shadow:0 0 24px rgba(201,162,39,.35);line-height:1}
+.time-period{font-size:.55em;color:var(--gold);vertical-align:super;margin-left:.15em}
+.date-line{font-size:.75rem;color:var(--muted-fg);margin-top:.35rem;font-family:'DM Mono',monospace;letter-spacing:.04em}
+.year-row{display:flex;justify-content:space-between;align-items:center;margin:.75rem 0 .25rem}
+.year-label{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--gold)}
+.year-track{height:4px;background:var(--muted);border-radius:99px;overflow:hidden}
+.year-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:99px;transition:width 1s}
+.cal-tap-hint{font-size:.62rem;color:var(--muted-fg);margin-top:.5rem;font-family:'DM Mono',monospace;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:.3rem}
+
+/* ── Calendar Modal ── */
+#cal-modal{display:none;position:fixed;inset:0;z-index:500;align-items:flex-end;justify-content:center}
+#cal-modal.open{display:flex}
+#cal-modal .cal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px)}
+#cal-modal .cal-panel{position:relative;z-index:1;background:var(--surface);border:1px solid rgba(201,162,39,.25);border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:0 0 calc(var(--nav-h) + var(--safe-bottom) + 1rem);animation:slideUp .35s cubic-bezier(.34,1.56,.64,1) both;max-height:90vh;overflow-y:auto}
+.cal-handle{width:36px;height:4px;background:rgba(201,162,39,.3);border-radius:99px;margin:10px auto 0}
+.cal-header{padding:1rem 1.25rem .5rem;text-align:center}
+.cal-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold-light)}
+.cal-subtitle{font-size:.68rem;color:var(--muted-fg);font-family:'DM Mono',monospace;margin-top:.2rem}
+.cal-view-tabs{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin:0 1rem .75rem;gap:3px}
+.cal-view-btn{flex:1;background:none;border:none;color:var(--muted-fg);font-size:.68rem;font-weight:600;padding:.45rem .2rem;border-radius:8px;cursor:pointer;transition:all .2s;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;-webkit-tap-highlight-color:transparent}
+.cal-view-btn.active{background:var(--surface2);color:var(--gold)}
+.cal-nav-row{display:flex;align-items:center;justify-content:space-between;padding:.2rem 1.25rem .75rem}
+.cal-nav-btn{background:var(--gold-glow);border:1px solid rgba(201,162,39,.25);border-radius:8px;color:var(--gold);font-size:.85rem;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.cal-nav-btn:active{transform:scale(.88)}
+.cal-month-label{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--fg)}
+#cal-content{padding:0 1rem 1rem}
+/* Month view */
+.cal-grid-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-bottom:4px}
+.cal-grid-hdr span{font-family:'DM Mono',monospace;font-size:.55rem;color:var(--muted-fg);padding:3px 0}
+.cal-month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day{font-size:.72rem;padding:8px 3px;border-radius:8px;color:rgba(237,232,216,.6);text-align:center;cursor:default;transition:all .2s;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px}
+.cal-day:empty{background:none}
+.cal-day.today{background:var(--gold);color:var(--bg);font-weight:700;border-radius:10px;font-family:'DM Mono',monospace}
+.cal-day.other-month{color:rgba(237,232,216,.2)}
+.cal-day .cal-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.6;flex-shrink:0}
+/* Week view */
+.week-view{display:flex;flex-direction:column;gap:.35rem}
+.week-day-row{display:flex;align-items:center;justify-content:center;gap:.65rem;background:var(--bg);border-radius:10px;padding:.55rem .75rem;border:1px solid var(--muted)}
+.week-day-row.today{border-color:rgba(201,162,39,.4);background:var(--gold-glow)}
+.week-day-label{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted-fg);min-width:28px;text-align:center}
+.week-day-num{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--fg);min-width:24px;text-align:center}
+.week-day-row.today .week-day-num{color:var(--gold)}
+.week-events{font-size:.7rem;color:var(--muted-fg);flex:1;font-style:italic;text-align:center}
+/* Day view */
+.day-view-date{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:var(--gold-light);margin-bottom:.75rem;text-align:center}
+.day-hour-row{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.45rem 0;border-bottom:1px solid rgba(42,42,58,.6)}
+.day-hour-label{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--muted-fg);min-width:38px;text-align:right}
+.day-hour-slot{flex:1;height:28px;border-radius:6px;position:relative}
+.day-hour-slot.current-hour{background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.25)}
+.current-time-bar{position:absolute;left:0;right:0;height:2px;background:var(--gold);top:50%;transform:translateY(-50%);border-radius:99px;box-shadow:0 0 8px rgba(201,162,39,.5)}
+
+/* ── Stat grid ── */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:.85rem}
+.stat-card{background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);padding:.85rem;text-align:center;animation:fadeUp .45s ease both;cursor:default;transition:all .25s}
+.stat-card:hover,.stat-card:active{border-color:rgba(201,162,39,.3);transform:translateY(-1px)}
+.stat-card .s-icon{font-size:1.35rem;margin-bottom:.15rem}
+.stat-card .s-val{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--gold-light)}
+.stat-card .s-label{font-family:'DM Mono',monospace;font-size:.55rem;color:var(--muted-fg);margin-top:.1rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* ── Affirmation card ── */
+.affirmation{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid rgba(201,162,39,.25);border-radius:var(--radius);padding:1.15rem;margin-top:.6rem;text-align:center;animation:fadeUp .45s ease both .3s;position:relative;overflow:hidden;cursor:pointer;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.affirmation:hover,.affirmation:active{border-color:rgba(201,162,39,.45);transform:translateY(-1px)}
+.affirmation .af-tag{font-family:'DM Mono',monospace;font-size:.55rem;color:var(--gold);text-transform:uppercase;letter-spacing:.16em;margin-bottom:.45rem}
+.affirmation .af-text{font-family:'Playfair Display',serif;font-size:.9rem;font-style:italic;color:var(--fg);line-height:1.65}
+.affirmation .af-hint{font-size:.62rem;color:var(--muted-fg);margin-top:.45rem}
+.affirmation .af-shimmer{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(201,162,39,.07) 50%,transparent 60%);background-size:200% 100%;animation:shimmer 3s ease-in-out infinite;pointer-events:none}
+
+/* ── Streak widget ── */
+.streak-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem .9rem;background:var(--surface);border:1px solid var(--muted);border-radius:var(--radius);margin-top:.6rem;animation:fadeUp .45s ease both .35s}
+.streak-flame{font-size:1.3rem;animation:float 2.5s ease-in-out infinite}
+.streak-info{text-align:center;flex:1}
+.streak-num{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:var(--gold-light)}
+.streak-label{font-family:'DM Mono',monospace;font-size:.55rem;color:var(--muted-fg);text-transform:uppercase;letter-spacing:.08em}
+.streak-dots{display:flex;gap:4px}
+.streak-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);transition:background .3s}
+.streak-dot.active{background:var(--gold)}
+
+/* ── PWA Standalone mode adjustments ── */
+@media(display-mode:standalone){
+  header{padding-top:max(calc(var(--safe-top) + 1.25rem),2rem)}
+  body{background:var(--bg)}
+}
+/* ── Touch optimizations ── */
+button,a,[onclick]{touch-action:manipulation}
+input,textarea{touch-action:pan-y}
+/* ── Install banner ── */
+#pwa-install{
+  position:fixed;
+  bottom:calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  left:50%;
+  transform:translateX(-50%) translateY(calc(100% + var(--nav-h) + var(--safe-bottom) + 30px));
+  z-index:9998;
+  background:rgba(12,12,28,.98);
+  border:1.5px solid rgba(201,162,39,.6);
+  border-radius:18px;
+  padding:.85rem 1.1rem;
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease;
+  max-width:360px;
+  width:calc(100vw - 32px);
+  pointer-events:none;
+  box-shadow:0 0 0 rgba(201,162,39,0);
+}
+#pwa-install.show{
+  transform:translateX(-50%) translateY(0);
+  pointer-events:auto;
+  box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 20px rgba(201,162,39,.15);
+}
+#pwa-install .pi-icon{font-size:1.6rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(201,162,39,.4))}
+#pwa-install .pi-text{flex:1;min-width:0}
+#pwa-install .pi-title{font-size:.82rem;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pwa-install .pi-sub{font-size:.67rem;color:var(--muted-fg);margin-top:.15rem;line-height:1.4}
+#pwa-install .pi-btn{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--bg);
+  border:none;
+  border-radius:10px;
+  padding:.5rem 1rem;
+  font-size:.72rem;
+  font-weight:700;
+  cursor:pointer;
+  flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+  font-family:'DM Sans',sans-serif;
+  white-space:nowrap;
+  box-shadow:0 2px 12px rgba(201,162,39,.35);
+  transition:transform .15s,box-shadow .15s;
+}
+#pwa-install .pi-btn:active{transform:scale(.93)}
+#pwa-install .pi-close{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+  color:var(--muted-fg);
+  font-size:.85rem;
+  width:26px;
+  height:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s,color .2s;
+  padding:0;
+}
+#pwa-install .pi-close:hover{background:rgba(255,255,255,.12);color:var(--fg)}
+/* ── Network status banner ── */
+#offline-bar{position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font-size:.72rem;font-weight:600;text-align:center;padding:.4rem 1rem;font-family:'DM Mono',monospace;letter-spacing:.06em;transform:translateY(-100%);transition:transform .3s ease}
+#offline-bar.show{transform:translateY(0)}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes coinFlip{0%,100%{transform:rotateY(0)}50%{transform:rotateY(720deg)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(201,162,39,.15),0 0 12px rgba(201,162,39,.3)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.08),0 0 20px rgba(201,162,39,.5)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes particleFly{0%{transform:translate(0,0) scale(0);opacity:0}10%{opacity:.8}90%{opacity:.2}100%{transform:translate(var(--px),var(--py)) scale(0);opacity:0}}
+@keyframes ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.5}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
+@keyframes pulseGold{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* ── SOP Styles ── */
+.sop-hero{background:linear-gradient(135deg,rgba(64,145,108,.15),rgba(42,42,58,.8));border:1px solid rgba(64,145,108,.3);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;text-align:center;animation:fadeUp .45s ease both;position:relative;overflow:hidden}
+.sop-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(64,145,108,.08),transparent);pointer-events:none}
+.sop-hero h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#52B788;margin-bottom:.25rem}
+.sop-hero p{font-size:.75rem;color:var(--mid);line-height:1.6;text-align:center}
+.sop-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
+.sop-stat{background:var(--surface);border:1px solid var(--muted);border-radius:12px;padding:.75rem .5rem;text-align:center;animation:fadeUp .45s ease both}
+.sop-stat .ss-val{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#52B788}
+.sop-stat .ss-label{font-family:'DM Mono',monospace;font-size:.52rem;color:var(--muted-fg);text-transform:uppercase;letter-spacing:.08em;margin-top:.1rem}
+.sop-progress-bg{height:6px;background:var(--muted);border-radius:99px;overflow:hidden;margin-bottom:1.25rem}
+.sop-progress-fill{height:100%;background:linear-gradient(90deg,#40916C,#52B788);border-radius:99px;transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.sop-missing{background:rgba(244,162,97,.08);border:1px solid rgba(244,162,97,.3);border-radius:12px;padding:.85rem;margin-bottom:.9rem;text-align:center;animation:fadeUp .45s ease both}
+.sop-missing-title{font-size:.8rem;font-weight:700;color:#F4A261;margin-bottom:.4rem;text-align:center}
+.sop-missing-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem;justify-content:center}
+.sop-missing-tag{font-size:.6rem;background:rgba(244,162,97,.15);color:#F4A261;border:1px solid rgba(244,162,97,.3);border-radius:999px;padding:.2rem .55rem;font-family:'DM Mono',monospace}
+.sop-sec-hdr{display:flex;align-items:center;gap:.65rem;margin:1.1rem 0 .5rem;animation:fadeUp .4s ease both}
+.sop-sec-num{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.65rem;font-weight:700;color:#fff;flex-shrink:0}
+.sop-sec-info{flex:1;text-align:center}
+.sop-sec-title{font-size:.85rem;font-weight:700;color:var(--fg);line-height:1.3;text-align:center}
+.sop-sec-desc{font-size:.68rem;color:var(--muted-fg);margin-top:.1rem;text-align:center}
+.sop-sec-prog{font-family:'DM Mono',monospace;font-size:.6rem;color:#52B788;flex-shrink:0;background:rgba(64,145,108,.12);border:1px solid rgba(64,145,108,.25);border-radius:999px;padding:.2rem .55rem}
+.sop-card{background:var(--surface);border:1px solid var(--muted);border-radius:12px;margin-bottom:.4rem;overflow:hidden;transition:border-color .2s;animation:fadeUp .4s ease both}
+.sop-card.sop-done{border-color:rgba(64,145,108,.4);background:rgba(64,145,108,.04)}
+.sop-card-hdr{display:flex;align-items:center;gap:.6rem;padding:.8rem .9rem;cursor:pointer;-webkit-tap-highlight-color:transparent;justify-content:center}
+.sop-check{width:20px;height:20px;border:2px solid var(--muted);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;cursor:pointer}
+.sop-check svg{opacity:0;transition:opacity .2s}
+.sop-done .sop-check{background:#40916C;border-color:#40916C}
+.sop-done .sop-check svg{opacity:1}
+.sop-card-title{font-size:.78rem;font-weight:500;color:var(--fg);flex:1;line-height:1.45;text-align:center}
+.sop-done .sop-card-title{color:var(--muted-fg);text-decoration:line-through}
+.sop-badge{font-size:.55rem;font-family:'DM Mono',monospace;border-radius:999px;padding:.2rem .5rem;white-space:nowrap;flex-shrink:0;font-weight:600}
+.sop-badge.daily{background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.25)}
+.sop-badge.weekly{background:rgba(96,165,250,.12);color:var(--blue);border:1px solid rgba(96,165,250,.25)}
+.sop-badge.monthly{background:rgba(201,162,39,.12);color:var(--gold);border:1px solid rgba(201,162,39,.25)}
+.sop-badge.always{background:rgba(74,222,128,.1);color:var(--green);border:1px solid rgba(74,222,128,.2)}
+.sop-badge.setup{background:rgba(167,139,250,.12);color:#a78bfa;border:1px solid rgba(167,139,250,.25)}
+.sop-expand{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 .9rem}
+.sop-expand.open{max-height:600px;padding:0 .9rem .85rem}
+.sop-expand p{font-size:.75rem;color:var(--mid);line-height:1.7;margin-bottom:.5rem;text-align:center}
+.sop-expand ul{font-size:.73rem;color:var(--mid);line-height:1.75;padding-left:0;list-style:none;margin:.35rem 0;text-align:center}
+.sop-tip{background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.2);border-radius:8px;padding:.55rem .75rem;font-size:.72rem;color:var(--mid);margin-top:.5rem;line-height:1.6;text-align:center}
+.sop-expand-arrow{font-size:.7rem;color:var(--muted-fg);transition:transform .3s;flex-shrink:0;margin-top:2px}
+.sop-expand-arrow.open{transform:rotate(180deg)}
+.sop-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.75rem}
+.sop-tool{background:var(--bg);border:1px solid var(--muted);border-radius:10px;padding:.65rem .75rem;text-align:center}
+.sop-tool-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:.4rem}
+.sop-tool-name{font-size:.78rem;font-weight:700;color:var(--fg);margin-bottom:.15rem;text-align:center;display:block}
+.sop-tool-role{font-size:.65rem;color:var(--muted-fg);line-height:1.45;text-align:center}
+.sop-schedule{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:.75rem}
+.sop-day{background:var(--bg);border:1px solid var(--muted);border-radius:8px;padding:.5rem .2rem;text-align:center}
+.sop-day-name{font-family:'DM Mono',monospace;font-size:.5rem;color:var(--muted-fg);margin-bottom:.3rem;text-transform:uppercase}
+.sop-pill{font-size:.45rem;display:block;border-radius:4px;padding:.15rem .2rem;margin:1px 0;font-family:'DM Mono',monospace;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sop-pill.short{background:rgba(96,165,250,.15);color:var(--blue)}
+.sop-pill.long{background:rgba(74,222,128,.12);color:var(--green)}
+.sop-pill.social{background:rgba(201,162,39,.12);color:var(--gold)}
+.sop-pill.plan{background:var(--muted);color:var(--muted-fg)}
+.sop-export-bar{display:flex;gap:.5rem;margin-top:1rem;animation:fadeUp .45s ease both}
+.sop-btn{flex:1;background:var(--surface);border:1px solid var(--muted);border-radius:10px;padding:.7rem .5rem;font-size:.7rem;font-weight:600;color:var(--mid);cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;font-family:'DM Sans',sans-serif}
+.sop-btn:hover,.sop-btn:active{color:var(--gold);border-color:rgba(201,162,39,.35);background:var(--gold-glow)}
+.sop-new-tag{font-size:.52rem;color:var(--gold);font-family:'DM Mono',monospace;margin-left:.25rem}
+@media(max-width:360px){.sop-schedule{grid-template-columns:repeat(4,1fr)}}
+
+@media(min-width:480px){
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .tracker-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:340px){
+  .media-grid,.target-grid{grid-template-columns:1fr}
+  .nav-btn{min-width:48px}
+  h1.hero{font-size:1.8rem}
+}
+@media(min-width:380px){
+  .media-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ── Landscape optimizations ── */
+@media(orientation:landscape) and (max-height:500px){
+  header{padding-top:max(calc(var(--safe-top) + .5rem),.75rem);padding-bottom:.5rem}
+  h1.hero{font-size:clamp(1.4rem,5vw,2rem)}
+  .subtitle,.dots{display:none}
+  main{padding-top:.5rem}
+  nav{display:flex;flex-direction:column;width:56px;height:100vh;top:0;bottom:0;right:0;left:auto;border-top:none;border-left:1px solid rgba(201,162,39,.18);padding-bottom:0;padding-top:var(--safe-top)}
+  .nav-scroll{flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:4px 0;justify-content:flex-start;height:100%}
+  .nav-btn{min-width:unset;width:56px;padding:.6rem .3rem;flex-shrink:0}
+  body{padding-right:56px}
+  main{max-width:calc(100% - 56px);padding-bottom:1rem}
+  #toast{bottom:calc(16px + var(--safe-bottom));right:70px;left:auto;transform:translateX(0) translateY(100px)}
+  #toast.show{transform:translateX(0) translateY(0)}
+  #pwa-install{bottom:calc(12px + var(--safe-bottom));right:70px;left:auto;transform:translateX(0) translateY(120px)}
+  #pwa-install.show{transform:translateX(0) translateY(0)}
+}
+@media(orientation:landscape) and (min-height:501px){
+  main{padding-bottom:calc(var(--nav-h) + 1.5rem + var(--safe-bottom))}
+}
+/* ── Tablet / wide portrait ── */
+@media(min-width:600px){
+  header{max-width:600px}
+  main{max-width:600px}
+  .target-grid{grid-template-columns:repeat(3,1fr)}
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .tracker-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:900px){
+  header{max-width:720px}
+  main{max-width:720px}
+  .media-grid{grid-template-columns:repeat(3,1fr)}
+  .target-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ── Interactive ripple on nav btns ── */
+.nav-btn{overflow:hidden}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(201,162,39,.25);transform:scale(0);animation:rippleBurst .5s linear;pointer-events:none}
+@keyframes rippleBurst{to{transform:scale(4);opacity:0}}
+
+/* ── Quote cycle on dashboard ── */
+.quote-block{cursor:pointer;transition:all .25s}
+.quote-block:hover{border-color:rgba(201,162,39,.55);transform:translateY(-1px)}
+.quote-block:active{transform:scale(.99)}
+
+/* ── Affirmation text transition ── */
+.af-text{transition:opacity .25s,transform .25s}
+</style>
+</head>
+<body>
+
+<div id="offline-bar">📡 You're offline — app running from cache</div>
+
+<div id="pwa-install">
+  <span class="pi-icon">🪙</span>
+  <div class="pi-text">
+    <div class="pi-title">Add to Home Screen</div>
+    <div class="pi-sub">Install for offline access &amp; faster launch</div>
+  </div>
+  <button class="pi-btn" onclick="installPWA()">Install</button>
+  <button class="pi-close" onclick="dismissInstall()" aria-label="Dismiss">✕</button>
+</div>
+
+<canvas id="starfield"></canvas>
+<div id="toast"></div>
+
+<!-- ── Calendar Modal ── -->
+<div id="cal-modal">
+  <div class="cal-backdrop" onclick="closeCalendar()"></div>
+  <div class="cal-panel">
+    <div class="cal-handle"></div>
+    <div class="cal-header">
+      <div class="cal-title font-display" id="cal-title">April 2025</div>
+      <div class="cal-subtitle" id="cal-subtitle">Monthly View</div>
+    </div>
+    <div class="cal-view-tabs">
+      <button class="cal-view-btn active" data-view="month" onclick="switchCalView('month')">Month</button>
+      <button class="cal-view-btn" data-view="week" onclick="switchCalView('week')">Week</button>
+      <button class="cal-view-btn" data-view="day" onclick="switchCalView('day')">Day</button>
+    </div>
+    <div class="cal-nav-row">
+      <button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
+      <div class="cal-month-label font-display" id="cal-nav-label">April 2025</div>
+      <button class="cal-nav-btn" onclick="calNav(1)">›</button>
+    </div>
+    <div id="cal-content"></div>
+  </div>
+</div>
+
+<header>
+  <div class="badge"><span class="coin">🪙</span>Foundation Phase · Strategy Map</div>
+  <h1 class="hero font-display">Savoring <span>Money</span></h1>
+  <p class="subtitle">Kingshuk's Financial Education Ecosystem</p>
+  <div class="dots"><div class="d1"></div><div class="d2"></div><div class="d3"></div></div>
+</header>
+
+<main id="app"></main>
+
+<nav>
+  <div class="nav-scroll" id="nav">
+    <button class="nav-btn active" data-tab="dashboard"><span class="nav-icon">🕐</span>Home</button>
+    <button class="nav-btn" data-tab="role-models"><span class="nav-icon">👤</span>People</button>
+    <button class="nav-btn" data-tab="movies"><span class="nav-icon">🎬</span>Watch</button>
+    <button class="nav-btn" data-tab="books"><span class="nav-icon">📖</span>Read</button>
+    <button class="nav-btn" data-tab="podcasts"><span class="nav-icon">🎙</span>Listen</button>
+    <button class="nav-btn" data-tab="communities"><span class="nav-icon">🌐</span>Connect</button>
+    <button class="nav-btn" data-tab="insights"><span class="nav-icon">⚡</span>Insights</button>
+    <button class="nav-btn" data-tab="roadmap"><span class="nav-icon">🗺</span>Roadmap</button>
+    <button class="nav-btn" data-tab="targets"><span class="nav-icon">🎯</span>Targets</button>
+    <button class="nav-btn" data-tab="growth"><span class="nav-icon">💡</span>Ideas</button>
+    <button class="nav-btn" data-tab="tracker"><span class="nav-icon">🚀</span>Grow</button>
+    <button class="nav-btn" data-tab="sop"><span class="nav-icon">📋</span>SOP</button>
+  </div>
+</nav>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const DATA = {
+  roleModels: [
+    {e:"⚡",t:"Benjamin Franklin",s:"Self-educated polymath; libraries, civic institutions, financial wisdom",l:"https://www.gutenberg.org/ebooks/20203",lt:"→ Autobiography (Free)"},
+    {e:"🏛",t:"Chanakya",s:"Ancient Indian strategist — education + economics = power",l:"https://archive.org/details/arthashastraofka00kaut",lt:"→ Arthashastra"},
+    {e:"📚",t:"Andrew Carnegie",s:"Rose from poverty; funded 2,500+ libraries worldwide",l:"https://www.gutenberg.org/ebooks/14403",lt:"→ Gospel of Wealth (Free)"},
+    {e:"💡",t:"Peter Thiel",s:"Platform thinker; zero-to-one framework",l:"https://www.goodreads.com/book/show/18050143-zero-to-one",lt:"→ Zero to One"},
+    {e:"🧭",t:"Naval Ravikant",s:"Leverage, wealth creation, knowledge compounding",l:"https://www.navalmanack.com/",lt:"→ Naval's Almanack (Free)"},
+    {e:"🧠",t:"Charlie Munger",s:"Multidisciplinary thinking; mental models lattice",l:"https://www.goodreads.com/book/show/944652.Poor_Charlie_s_Almanack",lt:"→ Poor Charlie's Almanack"},
+    {e:"🏫",t:"Sal Khan",s:"Khan Academy: free education for every human",l:"https://www.ted.com/talks/sal_khan_let_s_use_video_to_reinvent_education",lt:"→ TED Talk"},
+    {e:"🌐",t:"Andrew Ng",s:"AI + education at global scale",l:"https://www.coursera.org/specializations/machine-learning-introduction",lt:"→ ML Specialization"},
+    {e:"💰",t:"Robert Kiyosaki",s:"Popularized financial literacy worldwide",l:"https://www.goodreads.com/book/show/69571.Rich_Dad_Poor_Dad",lt:"→ Rich Dad Poor Dad"},
+    {e:"✍️",t:"Peter Drucker",s:"The greatest leaders are teachers",l:"https://www.goodreads.com/book/show/48019.The_Effective_Executive",lt:"→ Effective Executive"},
+    {e:"🔬",t:"Richard Feynman",s:"The Feynman Technique: teach it to truly learn it",l:"https://www.goodreads.com/book/show/5544.Surely_You_re_Joking_Mr_Feynman_",lt:"→ Surely You're Joking"},
+    {e:"🌍",t:"Malala Yousafzai",s:"Education as a transformative right, not a privilege",l:"https://www.goodreads.com/book/show/17851885-i-am-malala",lt:"→ I Am Malala"},
+  ],
+  movies: [
+    {t:"The Social Network",le:"Platform thinking, speed, and network effects",p:"Netflix / Prime",l:"https://www.imdb.com/title/tt1285016/"},
+    {t:"The Pursuit of Happyness",le:"Persistence through hardship and self-belief",p:"Prime",l:"https://www.imdb.com/title/tt0454921/"},
+    {t:"Moneyball",le:"Data-driven decisions beat conventional wisdom",p:"Prime / Netflix",l:"https://www.imdb.com/title/tt1210166/"},
+    {t:"The Founder",le:"Building scalable systems, not just great products",p:"Prime",l:"https://www.imdb.com/title/tt4276820/"},
+    {t:"Steve Jobs (2015)",le:"Vision, design thinking, and technology leadership",p:"Apple TV+ / Prime",l:"https://www.imdb.com/title/tt2080374/"},
+    {t:"3 Idiots",le:"Curiosity-driven learning; challenging broken systems",p:"Netflix",l:"https://www.imdb.com/title/tt1187043/"},
+    {t:"Inside Bill's Brain",le:"Deep problem-solving and systems thinking at scale",p:"Netflix",l:"https://www.imdb.com/title/tt10837476/"},
+    {t:"Jiro Dreams of Sushi",le:"Mastery, obsession with craft, and long-term thinking",p:"Prime",l:"https://www.imdb.com/title/tt1772925/"},
+    {t:"The Big Short",le:"Financial literacy, market understanding, contrarian bets",p:"Prime / Paramount+",l:"https://www.imdb.com/title/tt1596363/"},
+    {t:"Waiting for Superman",le:"The crisis in education and the urgency for innovation",p:"Prime / Apple TV",l:"https://www.imdb.com/title/tt1566648/"},
+    {t:"Most Likely to Succeed",le:"Reimagining school for the 21st century economy",p:"Prime",l:"https://www.imdb.com/title/tt4267108/"},
+    {t:"Print the Legend",le:"Entrepreneurial obsession, pivot moments, startup reality",p:"Netflix",l:"https://www.imdb.com/title/tt3557464/"},
+  ],
+  books: [
+    {t:"Zero to One — Peter Thiel",s:"Build something new, not a copy",l:"https://www.goodreads.com/book/show/18050143-zero-to-one"},
+    {t:"The Almanack of Naval Ravikant",s:"Wealth, leverage, and knowledge compounding",l:"https://www.goodreads.com/book/show/54898389-the-almanack-of-naval-ravikant"},
+    {t:"Rich Dad Poor Dad — Robert Kiyosaki",s:"The original financial literacy framework",l:"https://www.goodreads.com/book/show/69571.Rich_Dad_Poor_Dad"},
+    {t:"The Lean Startup — Eric Ries",s:"Build, measure, learn — iterate with real users",l:"https://www.goodreads.com/book/show/10127019-the-lean-startup"},
+    {t:"Made to Stick — Chip & Dan Heath",s:"Why some ideas survive and others die",l:"https://www.goodreads.com/book/show/69242.Made_to_Stick"},
+    {t:"Building a StoryBrand — Donald Miller",s:"Clarify your message so customers listen",l:"https://www.goodreads.com/book/show/34460583-building-a-storybrand"},
+    {t:"Atomic Habits — James Clear",s:"System design for learners and creators",l:"https://www.goodreads.com/book/show/40121378-atomic-habits"},
+    {t:"The Art of Learning — Josh Waitzkin",s:"Deep mastery and performance under pressure",l:"https://www.goodreads.com/book/show/857333.The_Art_of_Learning"},
+    {t:"Platform Revolution",s:"Build Savoring Money as a platform, not a product",l:"https://www.goodreads.com/book/show/26597606-platform-revolution"},
+    {t:"Show Your Work! — Austin Kleon",s:"Share your process, build your audience in public",l:"https://www.goodreads.com/book/show/18290401-show-your-work"},
+    {t:"The Psychology of Money — Morgan Housel",s:"Timeless lessons on wealth and behavior",l:"https://www.goodreads.com/book/show/41881472-the-psychology-of-money"},
+    {t:"Kautilya's Arthashastra — Chanakya",s:"Ancient Indian economic and strategic wisdom",l:"https://www.goodreads.com/book/show/1176540.Arthashastra"},
+  ],
+  podcasts: [
+    {t:"How I Built This",s:"Guy Raz · NPR",b:"Founder stories — the messy, real path from idea to institution",l:"https://www.npr.org/series/490248027/how-i-built-this"},
+    {t:"The Knowledge Project",s:"Shane Parrish · Farnam Street",b:"Mental models, decision-making, and learning how to learn",l:"https://fs.blog/knowledge-project-podcast/"},
+    {t:"Masters of Scale",s:"Reid Hoffman",b:"How great companies grow — directly applicable to scaling education platforms",l:"https://mastersofscale.com/"},
+    {t:"Invest India Talks",s:"DPIIT / Invest India",b:"India's startup ecosystem — essential context for your local-global strategy",l:"https://open.spotify.com/show/6T7wr3R7BqmPjSuHfXrQN8"},
+    {t:"EdSurge Podcast",s:"EdSurge Team",b:"Weekly stories on education innovation and edtech entrepreneurship",l:"https://www.edsurge.com/research/guides/edsurge-podcast"},
+    {t:"Planet Money",s:"NPR Team",b:"Financial literacy made fun — study their storytelling for your own content",l:"https://www.npr.org/podcasts/510289/planet-money"},
+    {t:"The Tim Ferriss Show",s:"Tim Ferriss",b:"World-class performers on systems, habits, and personal leverage",l:"https://tim.blog/podcast/"},
+  ],
+  communities: [
+    {title:"For Education Entrepreneurs",icon:"🌐",open:true,links:[
+      {label:"EdSurge — Edtech news and community",url:"https://www.edsurge.com/"},
+      {label:"Edutopia — Innovative teaching strategies",url:"https://www.edutopia.org/"},
+      {label:"NSRCEL (IIM Bangalore) — India's ed startup hub",url:"https://nsrcel.org/"},
+      {label:"iSPIRT — India's product startup community",url:"https://ispirt.in/"},
+    ]},
+    {title:"For Financial Literacy Content",icon:"💹",links:[
+      {label:"Zerodha Varsity — India's best free finance learning",url:"https://zerodha.com/varsity/"},
+      {label:"Investopedia — Deep financial reference",url:"https://www.investopedia.com/"},
+      {label:"NSE Academy — Certifications and curriculum",url:"https://www.nseacademy.com/"},
+      {label:"CFA Institute (India) — Professional credibility",url:"https://www.cfainstitute.org/"},
+    ]},
+    {title:"Tools for Platform Building",icon:"🛠",links:[
+      {label:"Teachable — Course platform",url:"https://teachable.com/"},
+      {label:"Kajabi — All-in-one creator business platform",url:"https://kajabi.com/"},
+      {label:"Notion — Strategic documentation",url:"https://www.notion.so/"},
+      {label:"Substack — Newsletter + paid community",url:"https://substack.com/"},
+      {label:"Gumroad — Digital product sales",url:"https://gumroad.com/"},
+      {label:"Circle — Community platform",url:"https://circle.so/"},
+    ]},
+  ],
+  insights: [
+    {n:"01",t:"Think Like a System Builder, Not Just a Teacher",b:"The greatest education entrepreneurs built systems that could teach without them being present. Design every piece of content, course, and community with the question: does this scale?"},
+    {n:"02",t:"Math + Financial Literacy + Technology = Your Moat",b:"This combination is underrepresented in India's education landscape. It is your unique niche. Most edtech plays only one card. You can play all three simultaneously."},
+    {n:"03",t:"Digital Media Is Infinite Leverage",b:"A book, video, or course works for you while you sleep. The Feynman Technique says: if you can teach it simply, you understand it completely."},
+    {n:"04",t:"Consistency Is the Strategy",b:"One video per week for 3 years = 150+ pieces of leverage. Your Foundation Phase is not about going viral — it is about building an unshakeable base of trust."},
+    {n:"05",t:"Build an Audience Before You Build a Product",b:"Follow the Naval principle: create intellectual capital first. Teach publicly. Document your thinking. The audience will tell you what product to build."},
+    {n:"06",t:"India Is the Opportunity",b:"500M+ smartphone users. A massive under-served middle class hungry for financial literacy. Vernacular content is still largely unaddressed."},
+    {n:"07",t:"Chanakya's Core Principle: Prepare in Peace for War",b:"Your Foundation Phase is not waiting — it is preparation. Sharpen skills, build platforms, grow audience. When the market is ready, you will already be in position."},
+  ],
+  businessTargets: [
+    {icon:"🎯",title:"Monthly Revenue Target",target:"₹50,000/mo",timeline:"By Month 12",desc:"Build recurring revenue through courses, consulting, and digital products."},
+    {icon:"📊",title:"Content Velocity",target:"4 posts/week",timeline:"Starting Now",desc:"2 videos + 1 blog + 1 newsletter = compounding content engine."},
+    {icon:"👥",title:"YouTube Subscribers",target:"10,000+",timeline:"By Month 9",desc:"Consistency + quality + SEO = sustainable subscriber growth."},
+    {icon:"📧",title:"Newsletter Subscribers",target:"1,000+",timeline:"By Month 6",desc:"Own your audience. Email is the highest-converting channel."},
+    {icon:"🤝",title:"Strategic Partnerships",target:"5 partners",timeline:"By Month 6",desc:"Collaborate with fintech companies, schools, and financial institutions."},
+    {icon:"📱",title:"App Downloads",target:"10,000+",timeline:"By Year 2",desc:"Launch a mobile-first learning app with gamified financial modules."},
+    {icon:"🏆",title:"Brand Recognition",target:"Top 10 FinEd",timeline:"By Year 3",desc:"Become a recognized name in India's financial education space."},
+    {icon:"💼",title:"B2B Corporate Training",target:"20 clients",timeline:"By Year 2",desc:"Offer financial wellness workshops to companies and institutions."},
+    {icon:"🌏",title:"Vernacular Expansion",target:"5 languages",timeline:"By Year 3",desc:"Hindi, Bengali, Tamil, Telugu, Marathi — reach the next 500M users."},
+    {icon:"🎓",title:"Certification Program",target:"1,000 certified",timeline:"By Year 2",desc:"Launch 'Savoring Money Certified' program with employer recognition."},
+    {icon:"🎙",title:"Live Webinars",target:"2/month",timeline:"By Month 3",desc:"Host free live sessions to grow trust, capture leads, and sell products."},
+    {icon:"🧩",title:"SaaS Mini-Tool",target:"1 tool live",timeline:"By Month 8",desc:"A free financial calculator or budget planner to drive SEO traffic organically."},
+    {icon:"🎁",title:"Referral Program",target:"500 referrals",timeline:"By Year 1",desc:"Reward students who bring new learners — viral loop built into the product."},
+    {icon:"📺",title:"YouTube Shorts",target:"3/week",timeline:"Starting Now",desc:"Short-form financial tips for rapid discoverability on YouTube and Instagram."},
+    {icon:"🤖",title:"AI-Powered Tutor",target:"Beta launch",timeline:"By Year 2",desc:"An AI chatbot that answers personal finance questions in simple language."},
+    {icon:"🏫",title:"School Partnerships",target:"10 schools",timeline:"By Year 2",desc:"Offer financial literacy curriculum to CBSE/ICSE schools as a free or paid module."},
+  ],
+  growthIdeas: [
+    {icon:"🎙",title:"Launch a Vernacular Podcast",category:"Content",effort:"Medium",impact:"High",desc:"A Hindi or Bengali podcast covering personal finance basics. India has 200M+ Hindi podcast listeners with almost no quality FinEd content."},
+    {icon:"🧮",title:"Free Financial Calculator Suite",category:"Product",effort:"Low",impact:"High",desc:"Build free tools — SIP calculator, EMI planner, FIRE number calculator. Each tool is an SEO magnet that brings organic traffic 24/7."},
+    {icon:"🎓",title:"Financial Literacy for Colleges",category:"B2B",effort:"Medium",impact:"High",desc:"Partner with tier-2 and tier-3 colleges for a one-semester elective. Position Savoring Money as the curriculum provider."},
+    {icon:"📲",title:"WhatsApp Broadcast Channel",category:"Distribution",effort:"Low",impact:"High",desc:"Daily 60-second financial tips via WhatsApp. India's most-used app. Zero algorithm — direct to learner's phone every morning."},
+    {icon:"🤝",title:"Zerodha / Groww Co-Content",category:"Partnership",effort:"Medium",impact:"Very High",desc:"Pitch fintech platforms to co-create educational content. They get credibility, you get distribution to millions of active investors."},
+    {icon:"📦",title:"Financial Starter Kit Product",category:"Product",effort:"Low",impact:"Medium",desc:"A ₹199 digital pack: budget template, SIP tracker, debt payoff sheet, net worth calculator. Low price = high volume first product."},
+    {icon:"🏆",title:"Annual Savoring Money Awards",category:"Brand",effort:"Medium",impact:"High",desc:"Recognize India's best financial educators, savers, and investors. Creates PR, community loyalty, and viral sharing each year."},
+    {icon:"🧑‍🤝‍🧑",title:"Peer Learning Circles",category:"Community",effort:"Low",impact:"Medium",desc:"Monthly accountability groups of 8-10 people working on shared financial goals. Deep engagement, low churn, strong referrals."},
+    {icon:"📰",title:"LinkedIn Thought Leadership",category:"Content",effort:"Low",impact:"High",desc:"Daily financial insight posts targeting working professionals. LinkedIn's algorithm rewards educational content — massive organic reach."},
+    {icon:"🌐",title:"Multilingual YouTube Shorts",category:"Content",effort:"Medium",impact:"Very High",desc:"Dub or subtitle top-performing Shorts in Hindi, Bengali, Tamil. One piece of content reaches 5x the audience."},
+    {icon:"🏦",title:"RBI / SEBI Tie-Up",category:"Credibility",effort:"High",impact:"Very High",desc:"Apply to become an SEBI-registered Investment Educator. Adds regulatory credibility that very few content creators in India have."},
+    {icon:"💳",title:"Financial Literacy Subscription",category:"Revenue",effort:"Medium",impact:"High",desc:"₹99/month membership: weekly deep-dives, monthly webinar, private community access, downloadable templates. Recurring MRR engine."},
+  ],
+  roadmap: [
+    {phase:"Now — Foundation",title:"Skills, content habits, personal brand positioning",desc:"Establish your voice. Publish consistently. Build the habits that will sustain you through Year 1 and beyond.",signal:"✅ Weekly content published, audience growing"},
+    {phase:"Year 1 — First Product",title:"First digital product, community, newsletter with 1,000+ subscribers",desc:"Convert audience trust into a revenue signal. Your first paid offering validates the entire model.",signal:"✅ First paying students, recurring revenue signal"},
+    {phase:"Year 3 — Platform",title:"Savoring Money as recognized financial education platform",desc:"The system now runs beyond you. Institutional recognition. The compound interest of three years of consistent building pays out.",signal:"✅ 10,000+ community members; institutional recognition"},
+  ],
+  milestones: [
+    {id:"pub",e:"📝",label:"First post published",done:"Published!"},
+    {id:"vid",e:"🎥",label:"First video uploaded",done:"Live on YouTube!"},
+    {id:"nws",e:"📧",label:"Newsletter launched",done:"Subscribers growing!"},
+    {id:"sub",e:"👥",label:"100 subscribers",done:"100 reached!"},
+    {id:"k1",e:"🚀",label:"1,000 subscribers",done:"1K milestone!"},
+    {id:"prd",e:"📦",label:"First digital product",done:"Product live!"},
+    {id:"rev",e:"💰",label:"First revenue",done:"Monetized!"},
+    {id:"cmm",e:"🌐",label:"Community launched",done:"Community thriving!"},
+    {id:"crt",e:"🏅",label:"First certification/partnership",done:"Credentialed!"},
+    {id:"10k",e:"🌟",label:"10,000 community members",done:"10K! Incredible!"},
+  ],
+  quotes: [
+    ["The journey of a thousand miles begins with a single step.","Lao Tzu"],
+    ["An investment in knowledge pays the best interest.","Benjamin Franklin"],
+    ["Consistency is more important than perfection.","Naval Ravikant"],
+    ["Build it and they will come — if you build the right thing.","Peter Thiel"],
+    ["Education is the most powerful weapon you can use to change the world.","Nelson Mandela"],
+    ["The best investment you can make is in yourself.","Warren Buffett"],
+    ["Knowledge is the new money. Teach it, and you multiply both.","Kingshuk"],
+    ["Wealth without wisdom evaporates. Wisdom without action stagnates.","Chanakya"],
+    ["Small steps compound into giant leaps.","James Clear"],
+    ["Your content is an asset that earns while you sleep.","Naval Ravikant"],
+  ],
+  affirmations: [
+    "I am building a financial education empire, one lesson at a time.",
+    "Every piece of content I publish is a seed for future abundance.",
+    "I turn complexity into clarity, and clarity into wealth.",
+    "My knowledge compounds like interest — growing every single day.",
+    "I am Kingshuk. I teach, I build, I savor the journey.",
+    "The world needs my financial wisdom. I show up consistently.",
+    "I am patient with the process and relentless in my execution.",
+    "Each student I help creates a ripple of financial freedom.",
+    "I think in systems. I build in public. I grow without limits.",
+    "My foundation is strong. My future is inevitable.",
+  ],
+};
+
+// ── STARFIELD ─────────────────────────────────────────
+(function(){
+  const c=document.getElementById('starfield'),ctx=c.getContext('2d'),stars=[];
+  function resize(){c.width=innerWidth;c.height=innerHeight}
+  resize();addEventListener('resize',resize);
+  for(let i=0;i<200;i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.2,speed:Math.random()*.0003+.0001,phase:Math.random()*Math.PI*2});
+  (function draw(t){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      const a=(Math.sin(t*s.speed*1000+s.phase)+1)/2*.5+.1;
+      ctx.beginPath();ctx.arc(s.x*c.width,s.y*c.height,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(212,175,55,${a})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
+
+// ── TOAST ─────────────────────────────────────────────
+const toastEl=document.getElementById('toast');
+let toastTimer=null;
+function showToast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2200);
+}
+
+// ── CALENDAR STATE ─────────────────────────────────────
+const CAL = {
+  view: 'month',
+  date: new Date(),
+};
+
+function openCalendar(){
+  CAL.date = new Date();
+  document.getElementById('cal-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderCalendar();
+}
+function closeCalendar(){
+  document.getElementById('cal-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function switchCalView(v){
+  CAL.view=v;
+  document.querySelectorAll('.cal-view-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  renderCalendar();
+}
+function calNav(dir){
+  const d=CAL.date;
+  if(CAL.view==='month'){d.setMonth(d.getMonth()+dir);}
+  else if(CAL.view==='week'){d.setDate(d.getDate()+dir*7);}
+  else{d.setDate(d.getDate()+dir);}
+  CAL.date=new Date(d);
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const now=new Date();
+  const d=CAL.date;
+  const subtitles={month:'Monthly View',week:'Weekly View',day:'Day View'};
+  document.getElementById('cal-subtitle').textContent=subtitles[CAL.view];
+
+  let navLabel='',content='';
+
+  if(CAL.view==='month'){
+    navLabel=d.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+    document.getElementById('cal-title').textContent=navLabel;
+    document.getElementById('cal-nav-label').textContent=navLabel;
+    const yr=d.getFullYear(),mo=d.getMonth();
+    const firstDay=new Date(yr,mo,1).getDay();
+    const daysInMonth=new Date(yr,mo+1,0).getDate();
+    const dayNames=['Su','Mo','Tu','We','Th','Fr','Sa'];
+    let hdr=dayNames.map(n=>`<span>${n}</span>`).join('');
+    let cells='';
+    for(let i=0;i<firstDay;i++)cells+=`<div class="cal-day other-month"></div>`;
+    for(let dd=1;dd<=daysInMonth;dd++){
+      const isToday=dd===now.getDate()&&mo===now.getMonth()&&yr===now.getFullYear();
+      cells+=`<div class="cal-day${isToday?' today':''}">${dd}</div>`;
+    }
+    content=`<div class="cal-grid-hdr">${hdr}</div><div class="cal-month-grid">${cells}</div>`;
+  }
+  else if(CAL.view==='week'){
+    const startOfWeek=new Date(d);
+    startOfWeek.setDate(d.getDate()-d.getDay());
+    const endOfWeek=new Date(startOfWeek);endOfWeek.setDate(startOfWeek.getDate()+6);
+    navLabel=`${startOfWeek.toLocaleDateString('en-IN',{month:'short',day:'numeric'})} – ${endOfWeek.toLocaleDateString('en-IN',{month:'short',day:'numeric',year:'numeric'})}`;
+    document.getElementById('cal-title').textContent='Week View';
+    document.getElementById('cal-nav-label').textContent=navLabel;
+    const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    let rows='';
+    for(let i=0;i<7;i++){
+      const day=new Date(startOfWeek);day.setDate(startOfWeek.getDate()+i);
+      const isToday=day.toDateString()===now.toDateString();
+      rows+=`<div class="week-day-row${isToday?' today':''}">
+        <div class="week-day-label">${dayNames[i]}</div>
+        <div class="week-day-num">${day.getDate()}</div>
+        <div class="week-events">${isToday?'Today · Stay focused 🎯':''}</div>
+      </div>`;
+    }
+    content=`<div class="week-view">${rows}</div>`;
+  }
+  else{
+    navLabel=d.toLocaleDateString('en-IN',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    document.getElementById('cal-title').textContent='Day View';
+    document.getElementById('cal-nav-label').textContent=d.toLocaleDateString('en-IN',{month:'short',day:'numeric'});
+    const isToday=d.toDateString()===now.toDateString();
+    let hours='';
+    for(let h=6;h<=22;h++){
+      const isCurrent=isToday&&now.getHours()===h;
+      const label=h<12?`${h} AM`:h===12?`12 PM`:`${h-12} PM`;
+      hours+=`<div class="day-hour-row">
+        <div class="day-hour-label">${label}</div>
+        <div class="day-hour-slot${isCurrent?' current-hour':''}">${isCurrent?'<div class="current-time-bar"></div>':''}</div>
+      </div>`;
+    }
+    content=`<div class="day-view-date font-display">${navLabel}</div>${hours}`;
+  }
+  document.getElementById('cal-content').innerHTML=content;
+}
+
+// ── CLOCK ─────────────────────────────────────────────
+function buildClockWidget(){
+  const now=new Date();
+  const h=now.getHours();
+  const m=now.getMinutes().toString().padStart(2,'0');
+  const s=now.getSeconds().toString().padStart(2,'0');
+  const period=h>=12?'PM':'AM';
+  const hr12=((h%12)||12).toString().padStart(2,'0');
+  const dateStr=now.toLocaleDateString('en-IN',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const dayOfYear=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+  const totalDays=now.getFullYear()%4===0?366:365;
+  const pct=Math.round(dayOfYear/totalDays*100);
+  return `<div class="dash-clock" onclick="openCalendar()">
+    <div class="clock-main">
+      <div class="time" id="clock-time">${hr12}:${m}:${s}<span class="time-period">${period}</span></div>
+      <div class="date-line" id="clock-date">${dateStr}</div>
+      <div style="margin-top:.7rem">
+        <div class="year-row">
+          <span class="year-label">Year ${now.getFullYear()} Progress</span>
+          <span class="year-label" id="clock-day">Day ${dayOfYear} · ${pct}%</span>
+        </div>
+        <div class="year-track"><div class="year-fill" id="clock-yearfill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+    <div class="cal-tap-hint">📅 <span>Tap to open calendar</span></div>
+  </div>`;
+}
+
+function tickClock(){
+  const now=new Date();
+  const tEl=document.getElementById('clock-time');
+  if(!tEl) return;
+  const h=now.getHours();
+  const m=now.getMinutes().toString().padStart(2,'0');
+  const s=now.getSeconds().toString().padStart(2,'0');
+  const period=h>=12?'PM':'AM';
+  const hr12=((h%12)||12).toString().padStart(2,'0');
+  tEl.innerHTML=`${hr12}:${m}:${s}<span class="time-period">${period}</span>`;
+  const dEl=document.getElementById('clock-date');
+  if(dEl) dEl.textContent=now.toLocaleDateString('en-IN',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
+
+// ── STREAK ────────────────────────────────────────────
+function getStreak(){try{return parseInt(localStorage.getItem('sm_streak')||'0')}catch{return 0}}
+function checkAndUpdateStreak(){
+  try{
+    const last=localStorage.getItem('sm_last_visit');
+    const today=new Date().toDateString();
+    let streak=getStreak();
+    if(last===today)return streak;
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    streak=(last===yesterday)?streak+1:1;
+    localStorage.setItem('sm_streak',streak);
+    localStorage.setItem('sm_last_visit',today);
+    return streak;
+  }catch{return 1}
+}
+
+// ── AFFIRMATION ───────────────────────────────────────
+let affIdx=Math.floor(Math.random()*DATA.affirmations.length);
+function nextAffirmation(card){
+  affIdx=(affIdx+1)%DATA.affirmations.length;
+  const el=document.getElementById('affirmation-text');
+  if(el){
+    el.style.opacity='0';
+    el.style.transform='translateY(8px)';
+    el.style.transition='opacity .25s,transform .25s';
+    setTimeout(()=>{
+      el.textContent=DATA.affirmations[affIdx];
+      el.style.opacity='1';
+      el.style.transform='translateY(0)';
+    },280);
+  }
+  if(card){
+    card.style.transform='scale(.97)';
+    setTimeout(()=>{card.style.transform='';card.style.transition='transform .3s cubic-bezier(.34,1.56,.64,1)';},120);
+  }
+  showToast(`✨ ${affIdx+1}/${DATA.affirmations.length}`);
+}
+
+// ── RENDER HELPERS ────────────────────────────────────
+function secHdr(tag,title,desc){
+  return `<div class="sec-hdr"><div class="sec-tag">${tag}</div><h2 class="sec-title font-display">${title}</h2><p class="sec-desc">${desc}</p></div>`;
+}
+function contentCard(e,t,s,body,lUrl,lText,i){
+  return `<div class="card" style="animation-delay:${i*.04}s"><div class="card-top"><span class="card-emoji">${e}</span><div><div class="card-title">${t}</div><div class="card-sub">${s}</div></div></div>${body?`<div class="card-body">${body}</div>`:''}${lUrl?`<a class="card-link" href="${lUrl}" target="_blank" rel="noopener noreferrer">${lText||'→ View'}</a>`:''}</div>`;
+}
+function mediaCard(t,lesson,platform,link,i){
+  return `<div class="media-card" style="animation-delay:${i*.04}s"><span class="card-emoji" style="font-size:1.1rem">🎬</span><strong style="display:block;font-size:.82rem;color:var(--fg);margin:.4rem 0 .2rem;line-height:1.35">${t}</strong><div style="font-size:.68rem;color:var(--blue);font-style:italic;margin-bottom:.35rem;line-height:1.5">${lesson}</div><div style="font-size:.62rem;color:var(--muted-fg);font-family:'DM Mono',monospace;margin-bottom:.55rem">${platform}</div><a class="card-link" style="margin-left:0;font-size:.62rem" href="${link}" target="_blank" rel="noopener noreferrer">→ IMDB</a></div>`;
+}
+
+// ── TRACKER ───────────────────────────────────────────
+function loadTracker(){try{return JSON.parse(localStorage.getItem('sm_tracker')||'{}')}catch{return {}}}
+function saveTracker(s){try{localStorage.setItem('sm_tracker',JSON.stringify(s))}catch{}}
+
+// ── SECTIONS ──────────────────────────────────────────
+const sections = {
+  'dashboard': ()=>{
+    const streak=checkAndUpdateStreak();
+    const state=loadTracker();
+    const done=DATA.milestones.filter(m=>state[m.id]).length;
+    const pct=Math.round(done/DATA.milestones.length*100);
+    const streakDots=Array.from({length:7},(_,i)=>`<div class="streak-dot${i<Math.min(streak,7)?' active':''}"></div>`).join('');
+    let h=secHdr('Command Center','Dashboard','Your real-time command center. Stay focused, stay disciplined.');
+    h+=buildClockWidget();
+    h+=`<div class="stat-grid">
+      <div class="stat-card" style="animation-delay:.12s"><div class="s-icon">👤</div><div class="s-val">12</div><div class="s-label">Role Models</div></div>
+      <div class="stat-card" style="animation-delay:.17s"><div class="s-icon">📖</div><div class="s-val">12</div><div class="s-label">Books</div></div>
+      <div class="stat-card" style="animation-delay:.22s"><div class="s-icon">⚡</div><div class="s-val">7</div><div class="s-label">Insights</div></div>
+      <div class="stat-card" style="animation-delay:.27s"><div class="s-icon">🎯</div><div class="s-val">${pct}%</div><div class="s-label">Progress</div></div>
+    </div>`;
+    h+=`<div class="streak-bar">
+      <span class="streak-flame">🔥</span>
+      <div class="streak-info"><div class="streak-num">${streak} Day${streak!==1?'s':''}</div><div class="streak-label">Visit Streak</div></div>
+      <div class="streak-dots">${streakDots}</div>
+    </div>`;
+    h+=`<div class="affirmation" onclick="nextAffirmation(this)" id="affirmation-card">
+      <div class="af-shimmer"></div>
+      <div class="af-tag">✨ Daily Affirmation — Tap to refresh</div>
+      <div class="af-text" id="affirmation-text">${DATA.affirmations[affIdx]}</div>
+      <div class="af-hint">Tap for a new affirmation · ${DATA.affirmations.length} total</div>
+    </div>`;
+    const dashQuote=DATA.quotes[Math.floor(Date.now()/86400000)%DATA.quotes.length];
+    h+=`<div class="quote-block" style="margin-top:.65rem" onclick="cycleQuote(this)" title="Tap for next quote"><div class="big-q">"</div><blockquote class="font-display" id="dash-quote">"${dashQuote[0]}"</blockquote><cite id="dash-cite">— ${dashQuote[1]}</cite><div style="font-size:.62rem;color:var(--muted-fg);margin-top:.5rem;font-family:'DM Mono',monospace">TAP FOR NEXT QUOTE</div></div>`;
+    return h;
+  },
+
+  'role-models': ()=> secHdr('01 — Luminaries','Role Models','Study these figures not to copy them, but to extract the mental models that made them builders of lasting systems.') + DATA.roleModels.map((m,i)=>contentCard(m.e,m.t,m.s,'',m.l,m.lt,i)).join(''),
+
+  'movies': ()=> secHdr('02 — Cinema','Movies & Docs','Watch not for entertainment alone, but as strategic case studies in building, failing, and winning.') + `<div class="media-grid">${DATA.movies.map((m,i)=>mediaCard(m.t,m.le,m.p,m.l,i)).join('')}</div>`,
+
+  'books': ()=> secHdr('03 — Library','Essential Reading','Curated across five domains: financial literacy, platform strategy, learning science, entrepreneurship, and influence.') + DATA.books.map((b,i)=>contentCard('📖',b.t,b.s,'',b.l,'→ Goodreads',i)).join(''),
+
+  'podcasts': ()=> secHdr('04 — Audio','Podcasts','Podcasts are the modern gurukul. Chosen to mirror your three pillars: money, education, and entrepreneurship.') + DATA.podcasts.map((p,i)=>contentCard('🎙',p.t,p.s,p.b,p.l,'→ Listen',i)).join(''),
+
+  'communities': ()=>{
+    let h=secHdr('05 — Networks','Communities & Tools','Where you spend your digital time shapes your thinking. Choose carefully.');
+    DATA.communities.forEach((g,gi)=>{
+      const id='acc'+gi;
+      h+=`<div class="acc" style="animation-delay:${gi*.08}s"><button class="acc-btn" onclick="toggleAcc('${id}')">${g.icon} ${g.title}<span class="acc-arrow${g.open?' open':''}" id="${id}Arrow">▾</span></button><div class="acc-body${g.open?' open':''}" id="${id}">${g.links.map(l=>`<a class="acc-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}<span style="font-size:.68rem;color:var(--muted-fg)">↗</span></a>`).join('')}</div></div>`;
+    });
+    return h;
+  },
+
+  'insights': ()=> secHdr('06 — Philosophy','Strategic Insights','Principles derived from the intersection of education, finance, and platform entrepreneurship.') + DATA.insights.map((ins,i)=>`<div class="insight" style="animation-delay:${i*.05}s"><div class="glow"></div><div class="insight-num">Principle ${ins.n}</div><h3 class="font-display">${ins.t}</h3><p>${ins.b}</p></div>`).join(''),
+
+  'roadmap': ()=>{
+    let h=secHdr('07 — Journey','Foundation Phase Roadmap','Three horizons. Each building on the last. The compound effect is real.');
+    h+='<div class="roadmap-timeline"><div class="roadmap-line"></div>';
+    DATA.roadmap.forEach((p,i)=>{
+      h+=`<div class="roadmap-item" style="animation-delay:${i*.12}s"><div class="roadmap-dot"><div></div></div><div class="roadmap-card"><div class="roadmap-phase">${p.phase}</div><h3>${p.title}</h3><p>${p.desc}</p><div class="roadmap-signal">${p.signal}</div></div></div>`;
+    });
+    h+='</div>';
+    h+=`<div class="quote-block"><div class="big-q">"</div><blockquote class="font-display">"An investment in knowledge pays the best interest."</blockquote><cite>— Benjamin Franklin</cite><div class="footer">Build the system. Teach the world. Savor the journey. 🪙</div></div>`;
+    return h;
+  },
+
+  'targets': ()=>{
+    let h=secHdr('08 — Targets','Business KPIs & Targets','Clear, measurable goals that transform vision into reality. Track these metrics obsessively.');
+    h+=`<div class="target-grid">${DATA.businessTargets.map((t,i)=>`<div class="target-card" style="animation-delay:${i*.05}s"><span class="t-icon">${t.icon}</span><div class="t-timeline">${t.timeline}</div><div class="t-title">${t.title}</div><div class="t-value font-display">${t.target}</div><div class="t-desc">${t.desc}</div></div>`).join('')}</div>`;
+    return h;
+  },
+
+  'growth': ()=>{
+    let h=secHdr('10 — Ideas','Business Growth Ideas','Unconventional and high-leverage moves to accelerate Savoring Money from concept to category leader.');
+    h+=DATA.growthIdeas.map((g,i)=>`<div class="card" style="animation-delay:${i*.04}s">
+      <div class="card-top">
+        <span class="card-emoji">${g.icon}</span>
+        <div style="flex:1">
+          <div class="card-title">${g.title}</div>
+          <div style="display:flex;gap:.35rem;margin-top:.2rem;flex-wrap:wrap">
+            <span style="font-size:.55rem;font-family:'DM Mono',monospace;background:var(--gold-glow);color:var(--gold);border:1px solid rgba(201,162,39,.25);border-radius:999px;padding:.12rem .5rem">${g.category}</span>
+            <span style="font-size:.55rem;font-family:'DM Mono',monospace;background:rgba(96,165,250,.08);color:var(--blue);border:1px solid rgba(96,165,250,.2);border-radius:999px;padding:.12rem .5rem">Effort: ${g.effort}</span>
+            <span style="font-size:.55rem;font-family:'DM Mono',monospace;background:rgba(74,222,128,.08);color:var(--green);border:1px solid rgba(74,222,128,.2);border-radius:999px;padding:.12rem .5rem">Impact: ${g.impact}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">${g.desc}</div>
+    </div>`).join('');
+    return h;
+  },
+
+  'tracker': ()=>{
+    const state=loadTracker();
+    const total=DATA.milestones.length;
+    const done=DATA.milestones.filter(m=>state[m.id]).length;
+    const pct=Math.round(done/total*100);
+    const qi=Math.min(done,DATA.quotes.length-1);
+    let h=secHdr('09 — Progress','Foundation Tracker','Tap each milestone to mark it complete. Your progress is saved on this device.');
+    h+=`<div style="animation:fadeUp .45s ease both"><div style="display:flex;justify-content:center;gap:1.5rem;margin-bottom:.35rem"><span class="font-mono" style="font-size:.67rem;color:var(--gold)">${done}/${total} complete</span><span class="font-mono" style="font-size:.67rem;color:var(--gold)">${pct}%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div></div>`;
+    h+='<div class="tracker-grid">';
+    DATA.milestones.forEach((m,i)=>{
+      const d=!!state[m.id];
+      h+=`<button class="tracker-btn${d?' done':''}" onclick="toggleMilestone('${m.id}',this)" style="animation-delay:${i*.04}s"><span class="t-emoji">${m.e}</span><div class="t-label">${m.label}</div><div class="t-status ${d?'complete':'pending'}">${d?'✅ '+m.done:'Tap to complete'}</div></button>`;
+    });
+    h+='</div>';
+    h+=`<div class="quote-block"><div class="big-q">"</div><blockquote class="font-display">"${DATA.quotes[qi][0]}"</blockquote><cite>— ${DATA.quotes[qi][1]}</cite><div class="footer">${done===0?'Tap above to mark your first milestone ✨':done===total?'🎉 All milestones complete! You are building something remarkable.':`${done} of ${total} milestones complete · Keep going! 💪`}</div></div>`;
+    return h;
+  },
+  'sop': ()=>{
+    const sopSections=[
+      {num:'01',color:'#40916C',title:'Channel & Content Strategy',desc:'Pillars, YouTube architecture, and phase planning',tasks:[
+        {t:'Define the 3 core content pillars (Finance, Math, English)',f:'setup',body:'<p>Your three content pillars anchor everything — every video, post, and tool should map back to one of these:</p><ul><li><b>Personal Finance & Growth Strategies</b> — budgeting, investing, wealth mindset</li><li><b>Mathematics</b> — school-level, competitive exam, real-world problem solving</li><li><b>English Vocabulary</b> — word power, grammar, fluency for students and professionals</li></ul><div class="sop-tip">💡 Keep each video clearly in one pillar. Cross-pillar content (e.g. "Math in Personal Finance") is powerful but should be labelled as both in playlists.</div>'},
+        {t:'Create 5 YouTube playlists (Finance, Math, English, Exam Prep, Shorts)',f:'setup',body:'<p>Playlists increase session time and help YouTube\'s algorithm recommend your content. Create and name them clearly before your first upload.</p><div class="sop-tip">💡 Set each playlist to public and write a keyword-rich playlist description for additional SEO value.</div>'},
+        {t:'Plan Phase 2 channel split (post-monetization)',f:'monthly',body:'<p>Document the plan: Savoring Money (Finance), Savoring Math, Savoring Words. Cross-link channels once live. Main channel becomes a brand hub.</p>'},
+        {t:'Set up channel art, icon, banner, and about section with keywords',f:'setup',body:'<p>First impressions matter. The channel page is your brand homepage on YouTube. Banner dimensions: 2560×1440px. Include your upload schedule in the banner.</p><div class="sop-tip">💡 Use Canva\'s YouTube Banner template and save the editable file in your brand assets folder for quarterly refreshes.</div>'},
+        {t:'Link all social media accounts in YouTube channel settings',f:'setup',body:'<p>Under YouTube Studio → Customization → Basic Info, link Instagram, Twitter/X, Facebook, and LinkedIn. This builds cross-platform discoverability.</p>'},
+        {t:'Enable monetization features as soon as eligibility is met',f:'monthly',body:'<p>Track: 1,000 subscribers + 4,000 watch hours (long form) OR 10M Shorts views in 90 days. Check eligibility monthly in YouTube Studio.</p><div class="sop-tip">💡 Enable Super Thanks, Memberships, and channel joining options the moment they unlock — these are revenue streams before full YPP approval.</div>'},
+      ]},
+      {num:'02',color:'#E76F51',title:'Content Creation Workflow',desc:'Video production, math & English content generation',tasks:[
+        {t:'Record 1 YouTube Short (9:16, 30–60 sec) every day',f:'daily',body:'<p>Shorts are the fastest way to grow subscribers. Each Short should have: a hook in the first 2 seconds, captions enabled, and one clear takeaway. Batch-record 7 Shorts in one session per week for efficiency.</p><div class="sop-tip">💡 Use the same background/setup for Shorts to build visual consistency and save setup time.</div>'},
+        {t:'Produce 3 long-form videos (16:9, 8–20 min) per week',f:'weekly',body:'<p>Long-form drives watch hours and monetization eligibility. Add chapter timestamps, include a clear CTA at the end. Recommended split: 1 Finance + 1 Math + 1 English per week.</p>'},
+        {t:'Generate Math questions using ChatGPT (LaTeX + TikZ) and verify with Gemini/DeepSeek',f:'always',body:'<p>Never publish a Math question without dual AI verification. Use ChatGPT to generate LaTeX-formatted questions and TikZ diagrams. Cross-verify solutions using both Gemini and DeepSeek independently.</p><div class="sop-tip">💡 Save verified question sets as reusable assets in your Google Drive under /Math-Questions/[Topic]</div>'},
+        {t:'Source English words from newspapers/journals daily',f:'daily',body:'<p>Sources: The Hindu, The Economist, New York Times, academic papers. For each word: definition, pronunciation, 3 contextual examples, etymology, and a mnemonic created via ChatGPT.</p>'},
+        {t:'Write and review video script before recording',f:'always',body:'<p>Script structure: Hook (0–10s) → Problem/Topic Setup → Main Content → Summary → CTA. Run through ChatGPT for grammar check before voiceover.</p>'},
+        {t:'Export exam prep videos in both 16:9 and 9:16 formats',f:'always',body:'<p>Exam prep content has high demand on both YouTube (16:9) and Instagram/Shorts (9:16). Export both versions from your editing software in the same session to avoid duplicate work.</p>'},
+        {t:'Batch-produce content weekly (record 7 Shorts + 3 long-form in one week)',f:'weekly',body:'<p>Batching is the most efficient way to maintain consistency. Dedicate 1–2 full days per week to recording. Script all videos first, then record back-to-back without changing setup.</p><div class="sop-tip">💡 Schedule uploads in YouTube Studio in advance — upload on batch day, schedule publish for optimal times.</div>'},
+      ]},
+      {num:'03',color:'#F4A261',title:'SEO & Keyword Strategy',desc:'YouTube SEO, keyword research, discoverability',isNew:true,tasks:[
+        {t:'Research primary & secondary keywords for every video using TubeBuddy or VidIQ',f:'always',body:'<p>Before writing a title, identify: 1 primary keyword (high volume, medium competition) + 3–5 secondary keywords. Place primary keyword in the first 60 characters of the title.</p><div class="sop-tip">💡 Use free tier of TubeBuddy or VidIQ — both have Chrome extensions that show keyword scores directly in YouTube Studio.</div>'},
+        {t:'Write 200+ word video description with keywords in first 2 sentences',f:'always',body:'<p>Description template: Line 1–2 covers what the video covers (include primary keyword), followed by timestamps, links to social media/website/related videos, and 3–5 hashtags at the bottom.</p>'},
+        {t:'Add 10–15 relevant tags per video (mix of broad + specific)',f:'always',body:'<p>Tag formula: 3 broad tags + 5 specific tags + 3 competitor channel names (for suggested video algorithm) + your own channel name as a tag.</p>'},
+        {t:'Add YouTube chapters (timestamps) to every long-form video',f:'always',body:'<p>Chapters improve watch time by letting viewers navigate to relevant parts. Start the first chapter at 0:00. YouTube shows chapters in search results — they work as mini-SEO boosts.</p>'},
+        {t:'Update old video titles/descriptions quarterly based on search trend changes',f:'monthly',body:'<p>Older videos can get new life with refreshed titles that target trending keywords. Use YouTube Studio search analytics to find what people searched before landing on your video, then optimize accordingly.</p>'},
+      ]},
+      {num:'04',color:'#264653',title:'AI Tooling & Optimisation',desc:'Gemini, ChatGPT, Claude, DeepSeek, Lovable + GitHub',tasks:[
+        {t:'Assign each task to the correct AI tool (no interchanging roles)',f:'always',body:'<div class="sop-tools-grid"><div class="sop-tool"><div><span class="sop-tool-dot" style="background:#1A73E8"></span><span class="sop-tool-name">Gemini</span></div><div class="sop-tool-role">Research · Google Docs · Finance deep-dives</div></div><div class="sop-tool"><div><span class="sop-tool-dot" style="background:#10A37F"></span><span class="sop-tool-name">ChatGPT</span></div><div class="sop-tool-role">LaTeX · TikZ · Grammar · Canva slides</div></div><div class="sop-tool"><div><span class="sop-tool-dot" style="background:#C75B00"></span><span class="sop-tool-name">Claude</span></div><div class="sop-tool-role">PWA building · SOPs · HTML builder</div></div><div class="sop-tool"><div><span class="sop-tool-dot" style="background:#E76F51"></span><span class="sop-tool-name">DeepSeek</span></div><div class="sop-tool-role">Verify solutions · Cross-check answers</div></div><div class="sop-tool"><div><span class="sop-tool-dot" style="background:#7B1FA2"></span><span class="sop-tool-name">Lovable</span></div><div class="sop-tool-role">PWA creation · Full-stack apps</div></div><div class="sop-tool"><div><span class="sop-tool-dot" style="background:#24292E"></span><span class="sop-tool-name">GitHub</span></div><div class="sop-tool-role">Code hosting · GitHub Pages</div></div></div>'},
+        {t:'Verify every Math solution with minimum 2 AI tools before publishing',f:'always',body:'<p>Non-negotiable quality rule. Generate with ChatGPT → verify with Gemini → cross-check with DeepSeek for complex problems. Log any discrepancies and resolve before recording.</p>'},
+        {t:'Deploy coding projects to GitHub Pages with descriptive READMEs',f:'always',body:'<p>Naming: savoring-money-[project-name]. Branch structure: main (live) / dev / feature/[name]. Every commit message must be descriptive. Link the GitHub Pages URL in video descriptions.</p>'},
+        {t:'Build at least 1 study tool (quiz app / calculator) per month using Claude or Lovable',f:'monthly',body:'<p>Interactive tools (Math quiz PWA, Finance calculator, Vocabulary flashcard app) increase engagement. Host on GitHub Pages and link in every related video.</p>'},
+        {t:'Save all AI-generated assets (prompts, Q-sets, scripts) to Google Drive with folder structure',f:'always',body:'<p>Recommended Drive folder structure: /Scripts/[YYYY-MM], /Math-Questions/[Topic], /English-Words/[Month], /Thumbnails/[YYYY-MM], /Raw-Footage/[YYYY-MM]</p>'},
+      ]},
+      {num:'05',color:'#7C3AED',title:'Content Calendar & Batching',desc:'Weekly schedule, batching strategy, upload timing',isNew:true,tasks:[
+        {t:'Plan next week\'s content every Sunday (titles, topics, script outlines)',f:'weekly',body:'<p>Sunday = planning day. List all 7 Shorts + 3 long-form videos for the coming week. Write rough script outlines. This removes decision fatigue on recording days.</p>'},
+        {t:'Batch-record Shorts on one dedicated day (shoot all 7 in one session)',f:'weekly',body:'<p>Dedicate 1 full day to recording all 7 Shorts. Keep the same background, lighting, and outfit per batch for visual consistency. Edit and schedule all 7 that same day using YouTube Studio\'s scheduling feature.</p>'},
+        {t:'Publish long-form videos at 6–8 PM IST on Tue, Thu, Sat',f:'weekly',body:'<p>Peak engagement hours for Indian audience on YouTube are 6–10 PM on weekdays and 2–9 PM on weekends. Use YouTube Studio\'s scheduling to auto-publish at optimal times.</p>'},
+        {t:'Maintain a 2-week content buffer (pre-produced videos ready to publish)',f:'always',body:'<p>A buffer prevents missed uploads during busy or sick days. Always have at least 14 Shorts + 6 long-form videos ready to publish. Never drop below a 1-week buffer.</p>'},
+      ]},
+      {num:'06',color:'#DB2777',title:'Thumbnail & Branding Guidelines',desc:'Visual identity, Canva templates, brand consistency',isNew:true,tasks:[
+        {t:'Create Canva thumbnail template for each content pillar (Finance, Math, English)',f:'setup',body:'<p>Thumbnail specs: 1280×720px, file size under 2MB. Each pillar uses a distinct color scheme: Finance = green + gold, Math = blue + orange, English = coral + cream.</p><div class="sop-tip">💡 Save the Canva file link in your Drive under /Thumbnails/Templates/</div>'},
+        {t:'Apply brand color palette and logo to every thumbnail',f:'always',body:'<p>Consistency makes your channel visually recognizable in search results. Use max 3 colors per thumbnail. Always include the Savoring Money logo/watermark in the corner.</p>'},
+        {t:'Maintain consistent intro/outro (max 5 sec intro, 8 sec outro with subscribe CTA)',f:'always',body:'<p>Long intros kill retention. Keep the intro under 5 seconds. Outro: show subscribe button + 2 end-screen video cards. Use YouTube\'s built-in end screen editor.</p>'},
+        {t:'Refresh channel art, banner, and branding every 3 months',f:'monthly',body:'<p>Keep the brand feeling fresh while maintaining core identity. Update the upload schedule on the banner when it changes. Archive old banner designs in Google Drive.</p>'},
+      ]},
+      {num:'07',color:'#2D6A4F',title:'Publishing & Upload Process',desc:'Pre-upload checklist and multi-platform publishing',tasks:[
+        {t:'Complete pre-upload checklist before every video goes live',f:'always',body:'<ul><li>Video exported in correct format and resolution</li><li>Thumbnail created and uploaded (1280×720px)</li><li>Title with primary keyword (max 60 chars)</li><li>Description 200+ words with timestamps, links, hashtags</li><li>10–15 tags added</li><li>Correct playlist assigned</li><li>Captions enabled and reviewed</li><li>End screen + cards set up</li><li>Pinned comment ready</li></ul>'},
+        {t:'Watch the full video before pressing publish (no skipping)',f:'always',body:'<p>Catch audio issues, errors, or cut-off endings before they go live. A 10-minute video only takes 10 minutes to review — it\'s worth it every single time.</p>'},
+        {t:'Upload 9:16 Short to YouTube Shorts, Instagram Reels, and Facebook Reels simultaneously',f:'daily',body:'<p>One piece of content → three platforms. Upload natively to each (don\'t share the YouTube link on Instagram). Native uploads get prioritized by each platform\'s algorithm.</p>'},
+        {t:'Post long-form video as LinkedIn article + Twitter thread within 1 hr of upload',f:'always',body:'<p>LinkedIn article: expand on 3 key points from the video (300–600 words) + link to YouTube. Twitter thread: 5–7 tweets breaking down the video\'s insights + a clip.</p>'},
+        {t:'Share in Facebook Groups and WhatsApp Broadcast within 2 hrs of upload',f:'always',body:'<p>Target: 3–5 active Facebook groups per content pillar. Don\'t spam — add value with a comment about why this video is useful for the group. WhatsApp broadcast: share thumbnail + YouTube link.</p>'},
+        {t:'Post YouTube Community Tab update for every new long-form video',f:'weekly',body:'<p>Community posts drive clicks from existing subscribers. Use a poll or question related to the video topic to boost engagement before the video drops.</p>'},
+      ]},
+      {num:'08',color:'#0EA5E9',title:'Analytics & Performance Tracking',desc:'YouTube Studio metrics, social analytics, growth KPIs',isNew:true,tasks:[
+        {t:'Review YouTube Studio analytics weekly (views, CTR, AVD, subscribers gained)',f:'weekly',body:'<p>Key metrics to track every week: CTR (aim for 4–8%), AVD/Average View Duration (aim for 40%+), Impressions, and Subscribers gained. Log these weekly in a Google Sheet.</p>'},
+        {t:'Track social media growth monthly (followers, reach, engagement rate per platform)',f:'monthly',body:'<p>Use native analytics on Instagram Insights, LinkedIn Analytics, Twitter Analytics. Log all platform follower counts on the 1st of every month to track growth trends.</p>'},
+        {t:'Identify top 3 performing videos each month and replicate the formula',f:'monthly',body:'<p>Analyse: What topic? What thumbnail style? What title format? What length? Top performers reveal your audience\'s preferences. Create sequel or related videos to capitalize on momentum.</p>'},
+        {t:'Monitor watch hours and subscriber count toward YPP eligibility',f:'weekly',body:'<p>YPP requires: 1,000 subscribers + 4,000 watch hours (long-form) OR 1,000 subscribers + 10M Shorts views in 90 days. Check YouTube Studio → Earn → Get started weekly.</p>'},
+        {t:'Conduct quarterly content audit: delete or refresh underperforming videos',f:'monthly',body:'<p>Videos with very low CTR and views can drag down channel recommendations. Consider: updating titles, refreshing thumbnails, or setting them to unlisted if they cannot be improved.</p>'},
+      ]},
+      {num:'09',color:'#F59E0B',title:'Audience Engagement',desc:'Comments, community building, viewer retention',isNew:true,tasks:[
+        {t:'Reply to every comment within 24 hours of upload (first 48 hrs are critical)',f:'daily',body:'<p>Early comment engagement signals to YouTube\'s algorithm that your video is generating conversation. Reply to every comment in the first 24 hours — even a simple heart or short reply counts.</p>'},
+        {t:'Post a YouTube Community poll every week to understand audience needs',f:'weekly',body:'<p>Examples: "Which topic should I cover next?", "What\'s your biggest money challenge?", "How many hours do you study Math per week?" — polls drive engagement AND give you content ideas.</p>'},
+        {t:'Pin the most valuable comment (or your own resource comment) on every video',f:'always',body:'<p>Pinned comments keep viewers engaged longer. Use them to: share key links, list timestamps, post a follow-up question, or highlight a viewer\'s insightful comment.</p>'},
+        {t:'Collaborate with 1 creator per month (finance, education, or student niche)',f:'monthly',body:'<p>Collaborations are the fastest free growth strategy. Look for creators with a similar audience size (10–30% larger is ideal). Propose a value-exchange collab — both channels win.</p>'},
+      ]},
+      {num:'10',color:'#16A34A',title:'Monetization Milestones',desc:'YPP eligibility, revenue streams, sponsorship readiness',isNew:true,tasks:[
+        {t:'Track YPP milestones: 1,000 subs + 4,000 hrs watch time (or 10M Shorts views)',f:'weekly',body:'<p>Check YouTube Studio → Earn monthly. At 500 subscribers, you unlock fan funding features. At 1,000 + 4,000 hrs watch time (or 10M Shorts views in 90 days), apply for YPP immediately.</p>'},
+        {t:'Create a media kit for brand sponsorship outreach',f:'setup',body:'<p>Your media kit should include: channel stats, audience demographics, content pillars, sample content, rate card, and contact info.</p><div class="sop-tip">💡 Use Claude to generate a professional media kit PDF once you have 100+ subscribers and consistent engagement.</div>'},
+        {t:'Set up affiliate partnerships (Finance tools, EdTech, books)',f:'setup',body:'<p>Apply to: Amazon Associates (books), Zerodha/Groww affiliate programs, Unacademy/Byju\'s affiliate, Canva Pro affiliate, Notion affiliate. Add affiliate links to all relevant video descriptions.</p>'},
+        {t:'Plan digital products: PDF guides, Math question banks, Finance templates',f:'monthly',body:'<p>Digital products are passive income that don\'t require monetization eligibility. Start with a free lead magnet (e.g. "50 Must-Know Finance Terms PDF") → build email list → sell premium Q-banks.</p>'},
+        {t:'Split channels once monetized and cross-link between all Savoring Money channels',f:'monthly',body:'<p>When ready: Savoring Money (Finance), Savoring Math, Savoring Words. Feature each channel in the other channels\' trailers and Community posts. Link all three in every video description.</p>'},
+      ]},
+      {num:'11',color:'#64748B',title:'File Backup & Storage Workflow',desc:'Raw footage, exports, asset management',isNew:true,tasks:[
+        {t:'Upload all raw footage to Google Drive immediately after recording',f:'always',body:'<p>Store raw footage in /Raw-Footage/[YYYY-MM]/. Don\'t delete raw files until the video has been live for at least 3 months. Raw footage allows re-editing for repurposing future content.</p>'},
+        {t:'Maintain organised Google Drive folder structure for all content assets',f:'always',body:'<ul><li>/Savoring-Money/Scripts/[YYYY-MM]</li><li>/Savoring-Money/Math-Questions/[Topic]</li><li>/Savoring-Money/English-Words/[Month]</li><li>/Savoring-Money/Thumbnails/[YYYY-MM] + /Templates</li><li>/Savoring-Money/Raw-Footage/[YYYY-MM]</li><li>/Savoring-Money/Edited-Exports/[YYYY-MM]</li><li>/Savoring-Money/Brand-Assets (logo, fonts, colors)</li></ul>'},
+        {t:'Back up all edited exports to an external hard drive monthly',f:'monthly',body:'<p>Cloud is not enough — always maintain a local backup. Use an external SSD for edited exports. Label with month and year. Replace drives older than 5 years.</p>'},
+        {t:'Audit and clean up Google Drive storage quarterly',f:'monthly',body:'<p>Delete duplicate files, compress old raw footage you no longer need, and archive old content to a separate "Archive" folder. Free storage = faster sync and lower risk of running out of space.</p>'},
+      ]},
+      {num:'12',color:'#1B4D3E',title:'SOP Review & Updates',desc:'Version control, monthly/quarterly reviews',tasks:[
+        {t:'Review this SOP monthly — update if workflows, tools, or platforms change',f:'monthly',body:'<p>If you adopt a new AI tool, platform, or workflow — update the SOP within 1 week. Don\'t let the document go stale. Version number increases with every revision.</p>'},
+        {t:'Conduct quarterly strategy review using analytics data',f:'monthly',body:'<p>Every 3 months: What grew? What stalled? Which content type is working? Adjust upload frequency, content mix, or platform focus based on real data — not assumptions.</p>'},
+        {t:'Archive old SOP versions before updating (keep last 3 versions)',f:'monthly',body:'<p>Save archived SOPs in /Savoring-Money/SOPs/Archive/SOP-v[version]-[YYYY-MM].docx. Keeping old versions lets you trace why decisions were made.</p>'},
+      ]},
+    ];
+
+    const sopState=loadSopState();
+    const totalTasks=sopSections.reduce((a,s)=>a+s.tasks.length,0);
+    const doneTasks=Object.values(sopState).filter(Boolean).length;
+    const pct=Math.round(doneTasks/totalTasks*100);
+
+    let h=`<div class="sec-hdr" style="animation:fadeUp .5s ease both"><div class="sec-tag">SOP v1.1</div><h2 class="sec-title font-display">Content Engine SOP</h2><p class="sec-desc">Your complete operational playbook — from content creation to monetization.</p></div>`;
+
+    h+=`<div class="sop-hero"><h2>Savoring Money SOP Dashboard</h2><p>Standard Operating Procedure · 12 Sections · ${totalTasks} Tasks</p></div>`;
+
+    h+=`<div class="sop-stats"><div class="sop-stat"><div class="ss-val">${totalTasks}</div><div class="ss-label">Total Tasks</div></div><div class="sop-stat"><div class="ss-val" id="sop-done-count">${doneTasks}</div><div class="ss-label">Completed</div></div><div class="sop-stat"><div class="ss-val" id="sop-pct">${pct}%</div><div class="ss-label">Progress</div></div></div>`;
+
+    h+=`<div class="sop-progress-bg"><div class="sop-progress-fill" id="sop-progress-fill" style="width:${pct}%"></div></div>`;
+
+    h+=`<div class="sop-missing"><div class="sop-missing-title">💡 8 Sections Added from Original SOP Review</div><div class="sop-missing-tags"><span class="sop-missing-tag">SEO & Keyword Strategy</span><span class="sop-missing-tag">Content Calendar</span><span class="sop-missing-tag">Analytics & Performance</span><span class="sop-missing-tag">Thumbnail & Branding</span><span class="sop-missing-tag">Monetization Milestones</span><span class="sop-missing-tag">Audience Engagement</span><span class="sop-missing-tag">Affiliate & Sponsorship</span><span class="sop-missing-tag">File Backup & Storage</span></div></div>`;
+
+    sopSections.forEach((sec,si)=>{
+      const secDone=sec.tasks.filter((_,ti)=>sopState[`${si}_${ti}`]).length;
+      h+=`<div class="sop-sec-hdr" style="animation-delay:${si*.04}s"><div class="sop-sec-num" style="background:${sec.color}">${sec.num}</div><div class="sop-sec-info"><div class="sop-sec-title">${sec.title}${sec.isNew?'<span class="sop-new-tag">✦ New</span>':''}</div><div class="sop-sec-desc">${sec.desc}</div></div><div class="sop-sec-prog" id="sop-sp-${si}">${secDone}/${sec.tasks.length}</div></div>`;
+
+      if(si===3){
+        // Add weekly schedule visual before section 5 (index 4)
+      }
+      if(si===4){
+        h+=`<div class="sop-schedule" style="animation:fadeUp .45s ease both"><div class="sop-day"><div class="sop-day-name">Mon</div><span class="sop-pill short">Short</span><span class="sop-pill social">Social</span></div><div class="sop-day"><div class="sop-day-name">Tue</div><span class="sop-pill short">Short</span><span class="sop-pill long">Long</span><span class="sop-pill social">Social</span></div><div class="sop-day"><div class="sop-day-name">Wed</div><span class="sop-pill short">Short</span><span class="sop-pill social">Social</span></div><div class="sop-day"><div class="sop-day-name">Thu</div><span class="sop-pill short">Short</span><span class="sop-pill long">Long</span><span class="sop-pill social">Social</span></div><div class="sop-day"><div class="sop-day-name">Fri</div><span class="sop-pill short">Short</span><span class="sop-pill social">Social</span></div><div class="sop-day"><div class="sop-day-name">Sat</div><span class="sop-pill short">Short</span><span class="sop-pill long">Long</span><span class="sop-pill social">Social</span></div><div class="sop-day"><div class="sop-day-name">Sun</div><span class="sop-pill short">Short</span><span class="sop-pill plan">Plan</span></div></div>`;
+      }
+
+      sec.tasks.forEach((task,ti)=>{
+        const key=`${si}_${ti}`;
+        const done=!!sopState[key];
+        const badgeClass=task.f==='daily'?'daily':task.f==='weekly'?'weekly':task.f==='monthly'?'monthly':task.f==='setup'?'setup':'always';
+        h+=`<div class="sop-card${done?' sop-done':''}" id="sop-card-${si}-${ti}">
+          <div class="sop-card-hdr">
+            <div class="sop-check" onclick="toggleSopCheck(event,${si},${ti})"><svg viewBox="0 0 12 12" fill="none" width="12" height="12"><polyline points="1.5,6 4.5,9 10.5,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="sop-card-title" onclick="toggleSopExpand(${si},${ti})">${task.t}</div>
+            <span class="sop-badge ${badgeClass}">${task.f}</span>
+            <span class="sop-expand-arrow${task.body?' ':' '}" id="sop-arr-${si}-${ti}" onclick="toggleSopExpand(${si},${ti})">⌄</span>
+          </div>
+          ${task.body?`<div class="sop-expand" id="sop-exp-${si}-${ti}">${task.body}</div>`:''}
+        </div>`;
+      });
+    });
+
+    h+=`<div class="sop-export-bar"><button class="sop-btn" onclick="sopCopyTSV()">📋 Copy to Sheets</button><button class="sop-btn" onclick="sopResetAll()">↺ Reset All</button></div>`;
+    return h;
+  },
+};
+
+let currentTab='dashboard';
+const app=document.getElementById('app');
+let clockInterval=null;
+
+let dashQuoteIdx = Math.floor(Date.now()/86400000) % DATA.quotes.length;
+window.cycleQuote = function(el){
+  dashQuoteIdx = (dashQuoteIdx + 1) % DATA.quotes.length;
+  const q = DATA.quotes[dashQuoteIdx];
+  const bq = el.querySelector('blockquote');
+  const cite = el.querySelector('cite');
+  if(bq){ bq.style.opacity='0'; bq.style.transition='opacity .3s';
+    setTimeout(()=>{ bq.innerHTML=`"${q[0]}"`; bq.style.opacity='1'; }, 320); }
+  if(cite){ cite.style.opacity='0';
+    setTimeout(()=>{ cite.textContent=`— ${q[1]}`; cite.style.opacity='1'; }, 320); }
+  showToast('💬 ' + q[1]);
+};
+
+function render(){
+  app.innerHTML=sections[currentTab]();
+  if(currentTab==='dashboard'){
+    if(clockInterval) clearInterval(clockInterval);
+    clockInterval=setInterval(tickClock,1000);
+  }else{
+    if(clockInterval){clearInterval(clockInterval);clockInterval=null;}
+  }
+}
+
+function switchTab(tab){
+  if(clockInterval){clearInterval(clockInterval);clockInterval=null;}
+  currentTab=tab;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  render();
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── GLOBAL FUNCTIONS ──────────────────────────────────
+window.toggleAcc=function(id){
+  const el=document.getElementById(id);
+  const arrow=document.getElementById(id+'Arrow');
+  el.classList.toggle('open');
+  arrow.classList.toggle('open');
+};
+
+window.toggleMilestone=function(id,btn){
+  const s=loadTracker();
+  const wasChecked=!!s[id];
+  s[id]=!s[id];
+  saveTracker(s);
+  if(!wasChecked){
+    const milestone=DATA.milestones.find(m=>m.id===id);
+    showToast(milestone?`🎉 ${milestone.done}`:'✅ Milestone complete!');
+    if(btn){
+      const rect=btn.getBoundingClientRect();
+      for(let i=0;i<8;i++){
+        const p=document.createElement('div');
+        p.className='particle';
+        const angle=Math.random()*360;
+        const dist=70+Math.random()*70;
+        p.style.cssText=`left:${rect.left+rect.width/2}px;top:${rect.top+rect.height/2}px;--px:${Math.cos(angle*Math.PI/180)*dist}px;--py:${Math.sin(angle*Math.PI/180)*dist}px;animation-duration:${.8+Math.random()*.4}s;animation-delay:${Math.random()*.12}s`;
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),1300);
+      }
+    }
+  }
+  render();
+};
+
+window.nextAffirmation=nextAffirmation;
+window.openCalendar=openCalendar;
+window.closeCalendar=closeCalendar;
+window.switchCalView=switchCalView;
+window.calNav=calNav;
+
+// ── NAV ───────────────────────────────────────────────
+document.getElementById('nav').addEventListener('click',e=>{
+  const btn=e.target.closest('.nav-btn');
+  if(btn&&btn.dataset.tab)switchTab(btn.dataset.tab);
+});
+
+// ── KEYBOARD ──────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeCalendar();
+});
+
+// ── PWA: INSTALL PROMPT ───────────────────────────────
+let deferredInstallPrompt = null;
+const installBanner = document.getElementById('pwa-install');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  // Show banner after 3s if not already installed
+  setTimeout(() => {
+    if(!localStorage.getItem('sm_pwa_dismissed')) {
+      installBanner.classList.add('show');
+    }
+  }, 3000);
+});
+
+window.installPWA = function() {
+  if(!deferredInstallPrompt) return;
+  installBanner.classList.remove('show');
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(result => {
+    if(result.outcome === 'accepted') showToast('🎉 App installed! Find it on your home screen.');
+    deferredInstallPrompt = null;
+  });
+};
+
+window.dismissInstall = function() {
+  installBanner.classList.remove('show');
+  localStorage.setItem('sm_pwa_dismissed', '1');
+};
+
+window.addEventListener('appinstalled', () => {
+  installBanner.classList.remove('show');
+  deferredInstallPrompt = null;
+  showToast('✅ Savoring Money installed successfully!');
+});
+
+// ── PWA: OFFLINE DETECTION ────────────────────────────
+const offlineBar = document.getElementById('offline-bar');
+function updateOnlineStatus() {
+  if(!navigator.onLine) {
+    offlineBar.classList.add('show');
+  } else {
+    offlineBar.classList.remove('show');
+  }
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// ── PWA: STANDALONE DETECTION ─────────────────────────
+(function() {
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+  if(isStandalone) {
+    document.body.classList.add('pwa-standalone');
+    // In standalone, never show install banner
+    localStorage.setItem('sm_pwa_dismissed', '1');
+  }
+})();
+
+// ── SERVICE WORKER REGISTRATION ─────────────────────
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope: './'})
+      .then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if(!nw) return;
+          nw.addEventListener('statechange', () => {
+            if(nw.state==='installed' && navigator.serviceWorker.controller){
+              showToast('🔄 App updated — refresh for latest version');
+            }
+          });
+        });
+      })
+      .catch(() => {});
+  });
+})();
+
+// ── SOP HELPERS ───────────────────────────────────────
+function loadSopState(){try{return JSON.parse(localStorage.getItem('sm_sop')||'{}')}catch{return {}}}
+function saveSopState(s){try{localStorage.setItem('sm_sop',JSON.stringify(s))}catch{}}
+
+window.toggleSopCheck=function(e,si,ti){
+  e.stopPropagation();
+  const s=loadSopState();
+  const key=`${si}_${ti}`;
+  s[key]=!s[key];
+  saveSopState(s);
+  const card=document.getElementById(`sop-card-${si}-${ti}`);
+  if(card)card.classList.toggle('sop-done',!!s[key]);
+  const allCards=document.querySelectorAll('.sop-card');
+  const total=allCards.length;
+  const done=Object.values(s).filter(Boolean).length;
+  const pct=total>0?Math.round(done/total*100):0;
+  const dc=document.getElementById('sop-done-count');if(dc)dc.textContent=done;
+  const pEl=document.getElementById('sop-pct');if(pEl)pEl.textContent=pct+'%';
+  const pf=document.getElementById('sop-progress-fill');if(pf)pf.style.width=pct+'%';
+  // Update section progress counters
+  const secMap={};
+  allCards.forEach(c=>{
+    const parts=c.id.replace('sop-card-','').split('-');
+    const sk=parts[0];
+    if(!secMap[sk]){secMap[sk]={total:0,done:0};}
+    secMap[sk].total++;
+    if(c.classList.contains('sop-done'))secMap[sk].done++;
+  });
+  Object.entries(secMap).forEach(([k,v])=>{
+    const el=document.getElementById(`sop-sp-${k}`);
+    if(el)el.textContent=`${v.done}/${v.total}`;
+  });
+  if(s[key])showToast('✅ Task complete!');
+};
+
+window.toggleSopExpand=function(si,ti){
+  const exp=document.getElementById(`sop-exp-${si}-${ti}`);
+  const arr=document.getElementById(`sop-arr-${si}-${ti}`);
+  if(!exp)return;
+  exp.classList.toggle('open');
+  if(arr)arr.classList.toggle('open');
+};
+
+window.sopResetAll=function(){
+  if(!confirm('Reset all SOP checkboxes?'))return;
+  saveSopState({});
+  document.querySelectorAll('.sop-card').forEach(c=>c.classList.remove('sop-done'));
+  const dc=document.getElementById('sop-done-count');if(dc)dc.textContent='0';
+  const pEl=document.getElementById('sop-pct');if(pEl)pEl.textContent='0%';
+  const pf=document.getElementById('sop-progress-fill');if(pf)pf.style.width='0%';
+  document.querySelectorAll('[id^="sop-sp-"]').forEach(el=>{
+    const m=el.textContent.match(/\/(\d+)/);if(m)el.textContent=`0/${m[1]}`;
+  });
+  showToast('↺ All SOP tasks reset');
+};
+
+window.sopCopyTSV=function(){
+  const rows=[['Section','Task','Frequency','Status']];
+  document.querySelectorAll('.sop-sec-hdr').forEach(hdr=>{
+    const secTitle=hdr.querySelector('.sop-sec-title')?.textContent?.replace('✦ New','').trim()||'';
+    const progEl=hdr.querySelector('[id^="sop-sp-"]');
+    const si=progEl?.id?.replace('sop-sp-','')||'';
+    if(!si)return;
+    for(let ti=0;ti<10;ti++){
+      const card=document.getElementById(`sop-card-${si}-${ti}`);
+      if(!card)break;
+      const title=card.querySelector('.sop-card-title')?.textContent?.trim()||'';
+      const freq=card.querySelector('.sop-badge')?.textContent?.trim()||'';
+      const done=card.classList.contains('sop-done')?'✓ Done':'○ Pending';
+      if(title)rows.push([secTitle,title,freq,done]);
+    }
+  });
+  const tsv=rows.map(r=>r.join('\t')).join('\n');
+  navigator.clipboard.writeText(tsv)
+    .then(()=>showToast('📋 Copied! Paste into Google Sheets with Ctrl+Shift+V'))
+    .catch(()=>showToast('Copy failed — try again'));
+};
+
+// ── DEEP LINK TAB FROM URL PARAM ─────────────────────
+(function(){
+  try {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab');
+    const validTabs = ['dashboard','role-models','movies','books','podcasts','communities','insights','roadmap','targets','growth','tracker','sop'];
+    if(tab && validTabs.includes(tab)) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    }
+  } catch(e) {}
+})();
+
+render();
+</script>
+</body>
+</html>
